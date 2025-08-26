@@ -124,6 +124,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a6e2db0e143da1efb6c3775306f22098e" id="r_a6e2db0e143da1efb6c3775306f22098e"><td class="memItemLeft" align="right" valign="top">str&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a6e2db0e143da1efb6c3775306f22098e">get_base_selection_name</a> (self)</td></tr>
 <tr class="memdesc:a6e2db0e143da1efb6c3775306f22098e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the base class language selection function name.  <br /></td></tr>
 <tr class="separator:a6e2db0e143da1efb6c3775306f22098e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35816468d2b7a562604478ce4303814a" id="r_a35816468d2b7a562604478ce4303814a"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a35816468d2b7a562604478ce4303814a">get_extra_mock</a> (self)</td></tr>
+<tr class="memdesc:a35816468d2b7a562604478ce4303814a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get any extra mock source code.  <br /></td></tr>
+<tr class="separator:a35816468d2b7a562604478ce4303814a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a04dae397889a7209eb82af6e933f413c" id="r_a04dae397889a7209eb82af6e933f413c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a04dae397889a7209eb82af6e933f413c">set_extra_mock</a> (self, list extra_code)</td></tr>
+<tr class="memdesc:a04dae397889a7209eb82af6e933f413c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the extra mock code value.  <br /></td></tr>
+<tr class="separator:a04dae397889a7209eb82af6e933f413c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95d5953b38d9b975089a47c2b29c32a4" id="r_a95d5953b38d9b975089a47c2b29c32a4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a95d5953b38d9b975089a47c2b29c32a4">add_test_param_value</a> (self, str param_name, str test_value, bool istext=False)</td></tr>
+<tr class="memdesc:a95d5953b38d9b975089a47c2b29c32a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a test parameter value to the input translate method.  <br /></td></tr>
+<tr class="separator:a95d5953b38d9b975089a47c2b29c32a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82c73265cb00abce5976402f9eeb5d04" id="r_a82c73265cb00abce5976402f9eeb5d04"><td class="memItemLeft" align="right" valign="top">dict&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a82c73265cb00abce5976402f9eeb5d04">get_test_param_values</a> (self)</td></tr>
+<tr class="memdesc:a82c73265cb00abce5976402f9eeb5d04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the test parameter value for the input parameter name.  <br /></td></tr>
+<tr class="separator:a82c73265cb00abce5976402f9eeb5d04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f9f0964979771f2f8bbdffc254b806a" id="r_a4f9f0964979771f2f8bbdffc254b806a"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbase_1_1json__string__class__description_1_1StringClassDescription.html#a4f9f0964979771f2f8bbdffc254b806a">get_property_method_list</a> (self)</td></tr>
 <tr class="memdesc:a4f9f0964979771f2f8bbdffc254b806a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a list of property method name strings.  <br /></td></tr>
 <tr class="separator:a4f9f0964979771f2f8bbdffc254b806a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -1049,6 +1061,56 @@ number - Number of parameters found in the input string </dd></dl>
 
 </div>
 </div>
+<a id="a95d5953b38d9b975089a47c2b29c32a4" name="a95d5953b38d9b975089a47c2b29c32a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95d5953b38d9b975089a47c2b29c32a4">&#9670;&#160;</a></span>add_test_param_value()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">base.json_string_class_description.StringClassDescription.add_test_param_value </td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>self</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str&#160;</td>
+          <td class="paramname"><em>param_name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">str&#160;</td>
+          <td class="paramname"><em>test_value</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool &#160;</td>
+          <td class="paramname"><em>istext</em> = <code>False</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Add a test parameter value to the input translate method. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">param_name</td><td>{string} Name of the parameter to add the test value to </td></tr>
+    <tr><td class="paramname">test_value</td><td>{string} Test value to add to the parameter </td></tr>
+    <tr><td class="paramname">istext</td><td>{boolean} True if the test value is text, else False (default) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ae54ea584df62643e64365fdc7c85fbbb" name="ae54ea584df62643e64365fdc7c85fbbb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae54ea584df62643e64365fdc7c85fbbb">&#9670;&#160;</a></span>add_translate_method_entry()</h2>
 
@@ -1242,6 +1304,27 @@ number - Number of parameters found in the input string </dd></dl>
 
 </div>
 </div>
+<a id="a35816468d2b7a562604478ce4303814a" name="a35816468d2b7a562604478ce4303814a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35816468d2b7a562604478ce4303814a">&#9670;&#160;</a></span>get_extra_mock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">list base.json_string_class_description.StringClassDescription.get_extra_mock </td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>self</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get any extra mock source code. </p>
+<dl class="section return"><dt>Returns</dt><dd>List of extra code lines or None </dd></dl>
+
+</div>
+</div>
 <a id="a44127cae81c9f2e6a1ab7be38f2dad38" name="a44127cae81c9f2e6a1ab7be38f2dad38"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a44127cae81c9f2e6a1ab7be38f2dad38">&#9670;&#160;</a></span>get_iso_property_method_name()</h2>
 
@@ -1421,6 +1504,27 @@ number - Number of parameters found in the input string </dd></dl>
 
 <p>Return a list of property method name strings. </p>
 <dl class="section return"><dt>Returns</dt><dd>list of strings - Names of the property methods </dd></dl>
+
+</div>
+</div>
+<a id="a82c73265cb00abce5976402f9eeb5d04" name="a82c73265cb00abce5976402f9eeb5d04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82c73265cb00abce5976402f9eeb5d04">&#9670;&#160;</a></span>get_test_param_values()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">dict base.json_string_class_description.StringClassDescription.get_test_param_values </td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>self</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the test parameter value for the input parameter name. </p>
+<dl class="section return"><dt>Returns</dt><dd>(dict) - Test value dictionary </dd></dl>
 
 </div>
 </div>
@@ -1703,6 +1807,42 @@ number - Number of parameters found in the input string </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">switch</td><td>{string} Dynamic language compile switch string to add to the JSON file </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a04dae397889a7209eb82af6e933f413c" name="a04dae397889a7209eb82af6e933f413c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04dae397889a7209eb82af6e933f413c">&#9670;&#160;</a></span>set_extra_mock()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">base.json_string_class_description.StringClassDescription.set_extra_mock </td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>self</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">list&#160;</td>
+          <td class="paramname"><em>extra_code</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the extra mock code value. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">extra_code</td><td>{list} List of extra code lines </td></tr>
   </table>
   </dd>
 </dl>

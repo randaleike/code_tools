@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['owner_0',['owner',['../classcpp__gen_1_1string__class__tools_1_1BaseCppStringClassGenerator.html#a4d6e0874003c45febdee40fa9c857910',1,'cpp_gen::string_class_tools::BaseCppStringClassGenerator']]]
+  ['open_5ffile_0',['open_file',['../classcpp__gen_1_1project__file__gen_1_1ProjectFileGenerator.html#aec5b6f1cdfdd5fd5b8ffc882070401a3',1,'cpp_gen::project_file_gen::ProjectFileGenerator']]],
+  ['os_5flang_5fsel_5flist_1',['os_lang_sel_list',['../classcpp__gen_1_1class__file__gen_1_1GenerateLangFiles.html#a87cdb6593934942bcf02754eea2a7809',1,'cpp_gen::class_file_gen::GenerateLangFiles']]]
 ];

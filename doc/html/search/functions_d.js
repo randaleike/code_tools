@@ -1,4 +1,27 @@
 var searchData=
 [
-  ['translate_5ftext_0',['translate_text',['../classbase_1_1translate_1_1Translator.html#aa3b45a7229fc944430442ceedfdc38f9',1,'base::translate::Translator']]]
+  ['set_5farray_5fsize_0',['set_array_size',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a800ede0a56e678353e7638ff654f85d3',1,'base::param_return_tools::ParamRetDict']]],
+  ['set_5fbase_5fclass_5fname_1',['set_base_class_name',['../classbase_1_1json__string__class__description_1_1StringClassDescription.html#a1242c0ba6761b928172b52a199fcad20',1,'base::json_string_class_description::StringClassDescription']]],
+  ['set_5fbase_5fselection_5fname_2',['set_base_selection_name',['../classbase_1_1json__string__class__description_1_1StringClassDescription.html#a14ffb25298acac4a0056874d57297972',1,'base::json_string_class_description::StringClassDescription']]],
+  ['set_5fcreation_5fyear_3',['set_creation_year',['../classbase_1_1project__json_1_1ProjectDescription.html#aad011e501d3b3ad23ef4db994789eaf7',1,'base::project_json::ProjectDescription']]],
+  ['set_5fcustom_5feula_5ftext_4',['set_custom_eula_text',['../classbase_1_1project__json_1_1ProjectDescription.html#acb38949fb7373f954f7e1abc998ae4bd',1,'base::project_json::ProjectDescription']]],
+  ['set_5fdefault_5',['set_default',['../classbase_1_1json__language__list_1_1LanguageDescriptionList.html#af29b410f63441c9533c1f63ae55637cd',1,'base::json_language_list::LanguageDescriptionList']]],
+  ['set_5fdescription_6',['set_description',['../classbase_1_1project__json_1_1ProjectDescription.html#a6241215cd7cdbdbaaa2022e65e639c58',1,'base::project_json::ProjectDescription']]],
+  ['set_5fdynamic_5fcompile_5fswitch_7',['set_dynamic_compile_switch',['../classbase_1_1json__string__class__description_1_1StringClassDescription.html#a6dcd1f00d16bbfec9cf1c62eab3cf9b2',1,'base::json_string_class_description::StringClassDescription']]],
+  ['set_5feula_5fname_8',['set_eula_name',['../classbase_1_1project__json_1_1ProjectDescription.html#a46d38f02afd64f7918b46d26cc7d52fc',1,'base::project_json::ProjectDescription']]],
+  ['set_5fextra_5fmock_9',['set_extra_mock',['../classbase_1_1json__string__class__description_1_1StringClassDescription.html#a04dae397889a7209eb82af6e933f413c',1,'base::json_string_class_description::StringClassDescription']]],
+  ['set_5fgroup_5fdesc_10',['set_group_desc',['../classbase_1_1project__json_1_1ProjectDescription.html#a1ad66264d2b5093253f96aff728be288',1,'base::project_json::ProjectDescription']]],
+  ['set_5fgroup_5fname_11',['set_group_name',['../classbase_1_1project__json_1_1ProjectDescription.html#a88082d06472026189608b7caf69d002b',1,'base::project_json::ProjectDescription']]],
+  ['set_5finc_5fsubdir_12',['set_inc_subdir',['../classbase_1_1project__json_1_1ProjectDescription.html#a703a0dca5d2f432e5e4b7813a63babb7',1,'base::project_json::ProjectDescription']]],
+  ['set_5flang_5fdata_5fname_13',['set_lang_data_name',['../classbase_1_1project__json_1_1ProjectDescription.html#a1f37db9741681761723eae8853c7108e',1,'base::project_json::ProjectDescription']]],
+  ['set_5fmock_5fsubdir_14',['set_mock_subdir',['../classbase_1_1project__json_1_1ProjectDescription.html#abdf5c37840405f6136f27d4bbbf79447',1,'base::project_json::ProjectDescription']]],
+  ['set_5fnamespace_5fname_15',['set_namespace_name',['../classbase_1_1json__string__class__description_1_1StringClassDescription.html#a55d49de160d16348e284b6154db2d830',1,'base::json_string_class_description::StringClassDescription']]],
+  ['set_5fowner_16',['set_owner',['../classbase_1_1project__json_1_1ProjectDescription.html#ad3f2a567a44574dee9818161abf4586d',1,'base::project_json::ProjectDescription']]],
+  ['set_5fproject_5fname_17',['set_project_name',['../classbase_1_1project__json_1_1ProjectDescription.html#adae07248e5ee466faac2c3d5e4731e0e',1,'base::project_json::ProjectDescription']]],
+  ['set_5fsrc_5fsubdir_18',['set_src_subdir',['../classbase_1_1project__json_1_1ProjectDescription.html#a874b1781d189610d6aabb90dad1340de',1,'base::project_json::ProjectDescription']]],
+  ['set_5fstring_5fdata_5fname_19',['set_string_data_name',['../classbase_1_1project__json_1_1ProjectDescription.html#a3b053a5489ba268aa7d8b82333d97823',1,'base::project_json::ProjectDescription']]],
+  ['set_5ftest_5fsubdir_20',['set_test_subdir',['../classbase_1_1project__json_1_1ProjectDescription.html#a1b8a65ff5b538a98d6b6a329e92ffeaf',1,'base::project_json::ProjectDescription']]],
+  ['set_5ftype_5fmod_5farray_5fsize_21',['set_type_mod_array_size',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a0b5a6cfddbd2019862d8798bbf77d319',1,'base::param_return_tools::ParamRetDict']]],
+  ['set_5furl_22',['set_url',['../classbase_1_1project__json_1_1ProjectDescription.html#a998785fd628f00c596d45967ea1e0677',1,'base::project_json::ProjectDescription']]],
+  ['set_5fversion_23',['set_version',['../classbase_1_1project__json_1_1ProjectDescription.html#a059969abd07108c61a3e493ff6c246c7',1,'base::project_json::ProjectDescription']]]
 ];
