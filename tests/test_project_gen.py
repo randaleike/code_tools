@@ -653,7 +653,7 @@ def test034_generate_files():
 
                 proj_gen.generate_files("TestBase")
                 assert len(proj_gen.inc_subdirs) == 1
-                assert proj_gen.inc_subdirs[0] == "TestBase/inc"
+                assert proj_gen.inc_subdirs[0] == "inc"
 
                 assert wrt_lang.call_count == 3
                 assert wrt_mock.call_count == 1
