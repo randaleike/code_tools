@@ -58,13 +58,19 @@ class GenerateLangFiles(BaseCppStringClassGenerator):
         ## Json string class description object
         self.json_str_data:StringClassDescription = project_data.get_string_data()
 
-        super().__init__(self.json_str_data.get_base_class_name(),
-                         self.json_str_data.get_dynamic_compile_switch(),
-                         self.project_data.get_version())
+        json_project_data = {'base_class_name': self.json_str_data.get_base_class_name(),
+                             'compile_switch': self.json_str_data.get_dynamic_compile_switch(),
+                             'version': self.project_data.get_version(),
+                             'language_data': self.json_lang_data
+                            }
+
+        super().__init__(json_project_data['base_class_name'],
+                         json_project_data['compile_switch'],
+                         json_project_data['version'])
 
         ## OS specific language selection function generator list
-        self.os_lang_sel_list = [LinuxLangSelectFunctionGenerator(self.project_data),
-                                 WindowsLangSelectFunctionGenerator(self.project_data)
+        self.os_lang_sel_list = [LinuxLangSelectFunctionGenerator(json_project_data),
+                                 WindowsLangSelectFunctionGenerator(json_project_data)
                                  # Add additional OS lang select classes here
                                  ]
 
@@ -73,7 +79,7 @@ class GenerateLangFiles(BaseCppStringClassGenerator):
         ## Name space name
         self.namespace_name = self.json_str_data.get_namespace_name()
         ## Master language selection function generator
-        self.master_func_gen = MasterSelectFunctionGenerator(self.project_data,
+        self.master_func_gen = MasterSelectFunctionGenerator(json_project_data,
                                                              self.master_function_name)
 
         ## Parameter test value dictionary

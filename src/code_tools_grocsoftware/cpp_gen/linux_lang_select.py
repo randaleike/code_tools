@@ -26,9 +26,6 @@ for a language string generation library
 #==========================================================================
 
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
-from code_tools_grocsoftware.base.project_json import ProjectDescription
-from code_tools_grocsoftware.base.json_string_class_description import StringClassDescription
-
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
 from code_tools_grocsoftware.cpp_gen.string_class_tools import BaseCppStringClassGenerator
 
@@ -36,24 +33,24 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
     """!
     Methods for Linux language select function generation
     """
-    def __init__(self, json_project_data:ProjectDescription):
+    def __init__(self, json_project_data:dict):
         """!
         @brief LinuxLangSelectFunctionGenerator constructor
-        @param json_project_data {ProjectDescription} JSON project description data
+        @param json_project_data {dict} project description data
         """
-        jsonstringdesc:StringClassDescription = json_project_data.get_string_data()
-        base_class_name = jsonstringdesc.get_base_class_name()
-        dynamic_compile_switch = jsonstringdesc.get_dynamic_compile_switch()
+        base_class_name = json_project_data['base_class_name']
+        dynamic_compile_switch = json_project_data['compile_switch']
 
         super().__init__(base_class_name,
                          dynamic_compile_switch,
-                         json_project_data.get_version())
+                         json_project_data['version'])
 
         ## Name of the linux language class dynamic allocation function
         self.select_function_name = "get"+base_class_name+"_Linux"
 
-        ## Dynamic allocation function input parameter dictionary list
         desc = "Current LANG value from the program environment"
+
+        ## Dynamic allocation function input parameter dictionary list
         self.param_dict_list = [ParamRetDict.build_param_dict("langId",
                                                               "const char*",
                                                               desc)]
@@ -62,7 +59,7 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         self.def_os_str = "(defined(__linux__) || defined(__unix__))"
 
         ## Json language data list object
-        self.lang_json_data = json_project_data.get_lang_data()
+        self.lang_json_data = json_project_data['language_data']
 
         ## CPP Doxygen comment generator
         self.doxy_comment_gen = CDoxyCommentGenerator()

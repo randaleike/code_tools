@@ -37,69 +37,40 @@ from tests.support_func import get_expected_extern
 
 test_json_list = os.path.join(TESTFILEPATH,"teststringlanglist.json")
 
-class DummyEulaText(EulaText):
-    """!
-    Dummy EulaText class for testing
-    """
-    def __init__(self):
-        """!
-        @brief DummyEulaText constructor
-        """
-        super().__init__(custom_eula=["Dummy EULA text for testing purposes"])
-
-    @staticmethod
-    def get_expected_eula()->list:
-        """!
-        @brief Get the expected EULA text
-        @return {list} List of expected EULA text lines
-        """
-        return ["Dummy EULA text for testing purposes"]
-
 # pylint: disable=protected-access
 
 class TestClass01StaticLangSelect:
     """!
     @brief Unit test for the BaseCppStringClassGenerator class
     """
-    def default_setup(self, mocker):
+    def default_setup(self):
         """!
         @brief Default setup for the tests
         """
-        mock_project_data = mocker.Mock()
-        mock_string_data = mocker.Mock()
-        mock_project_data.get_string_data = mocker.Mock(return_value=mock_string_data)
-        mock_project_data.get_lang_data = mocker.Mock(return_value=LanguageDescriptionList())
-        mock_project_data.get_owner = mocker.Mock(return_value="TestOwner")
-        mock_project_data.get_eula = mocker.Mock(return_value=DummyEulaText())
-        mock_project_data.get_version = mocker.Mock(return_value = "v1.0.0")
+        json_project_data = {'base_class_name': "BaseClass",
+                             'compile_switch': "DYNAMIC_INTERNATIONALIZATION",
+                             'version': "v1.0.0",
+                             'language_data': LanguageDescriptionList()
+                            }
+        return json_project_data
 
-        mock_string_data.get_base_class_name = mocker.Mock(return_value="BaseClass")
-        mock_string_data.get_dynamic_compile_switch = mocker.Mock(return_value="DYNAMIC_INTERNATIONALIZATION")
 
-        return mock_project_data
-
-    def langfile_setup(self, mocker, lang_list:LanguageDescriptionList):
+    def langfile_setup(self, lang_list:LanguageDescriptionList):
         """!
         @brief Setup for the tests with a language list
         """
-        mock_project_data = mocker.Mock()
-        mock_string_data = mocker.Mock()
-        mock_project_data.get_string_data = mocker.Mock(return_value=mock_string_data)
-        mock_project_data.get_lang_data = mocker.Mock(return_value=lang_list)
-        mock_project_data.get_owner = mocker.Mock(return_value="TestOwner")
-        mock_project_data.get_eula = mocker.Mock(return_value=DummyEulaText())
-        mock_project_data.get_version = mocker.Mock(return_value = "v1.0.0")
+        json_project_data = {'base_class_name': "BaseClass",
+                             'compile_switch': "DYNAMIC_INTERNATIONALIZATION",
+                             'version': "v1.0.0",
+                             'language_data': lang_list
+                            }
+        return json_project_data
 
-        mock_string_data.get_base_class_name = mocker.Mock(return_value="BaseClass")
-        mock_string_data.get_dynamic_compile_switch = mocker.Mock(return_value="DYNAMIC_INTERNATIONALIZATION")
-
-        return mock_project_data
-
-    def test001_constructor_default(self, mocker):
+    def test001_constructor_default(self):
         """!
         @brief Test constructor, default input
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
 
         assert test_obj.base_class_name == "BaseClass"
         assert test_obj.dynamic_compile_switch == "DYNAMIC_INTERNATIONALIZATION"
@@ -108,22 +79,17 @@ class TestClass01StaticLangSelect:
         assert isinstance(test_obj.lang_json_data, LanguageDescriptionList)
         assert isinstance(test_obj.doxy_comment_gen, CDoxyCommentGenerator)
 
-    def test002_constructor_non_default(self, mocker):
+    def test002_constructor_non_default(self):
         """!
         @brief Test constructor, with input
         """
-        mock_project_data = mocker.Mock()
-        mock_string_data = mocker.Mock()
-        mock_project_data.get_lang_data = mocker.Mock(return_value=LanguageDescriptionList())
-        mock_project_data.get_string_data = mocker.Mock(return_value=mock_string_data)
-        mock_project_data.get_owner = mocker.Mock(return_value="George")
-        mock_project_data.get_eula = mocker.Mock(return_value=DummyEulaText())
-        mock_project_data.get_version = mocker.Mock(return_value = "v1.0.0")
+        json_project_data = {'base_class_name': "TestBaseClass",
+                             'compile_switch': "TEST_DYNAM_SWITCH",
+                             'version': "v1.0.0",
+                             'language_data': LanguageDescriptionList()
+                            }
 
-        mock_string_data.get_base_class_name = mocker.Mock(return_value="TestBaseClass")
-        mock_string_data.get_dynamic_compile_switch = mocker.Mock(return_value="TEST_DYNAM_SWITCH")
-
-        test_obj = StaticLangSelectFunctionGenerator(mock_project_data)
+        test_obj = StaticLangSelectFunctionGenerator(json_project_data)
 
         assert test_obj.base_class_name == "TestBaseClass"
         assert test_obj.dynamic_compile_switch == "TEST_DYNAM_SWITCH"
@@ -132,33 +98,33 @@ class TestClass01StaticLangSelect:
         assert isinstance(test_obj.lang_json_data, LanguageDescriptionList)
         assert isinstance(test_obj.doxy_comment_gen, CDoxyCommentGenerator)
 
-    def test003_get_function_name(self, mocker):
+    def test003_get_function_name(self):
         """!
         @brief Test get_function_name
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         assert test_obj.get_function_name() == "getBaseClass_Static"
 
-    def test004_get_os_define(self, mocker):
+    def test004_get_os_define(self):
         """!
         @brief Test get_os_define
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         assert test_obj.get_os_define() == "!defined(DYNAMIC_INTERNATIONALIZATION)"
 
-    def test005_get_os_dynamic_define(self, mocker):
+    def test005_get_os_dynamic_define(self):
         """!
         @brief Test get_os_dynamic_define
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         assert test_obj.get_os_dynamic_define() == "!defined(DYNAMIC_INTERNATIONALIZATION)"
 
-    def test006_gen_function_define(self, mocker):
+    def test006_gen_function_define(self):
         """!
         @brief Test gen_function_define
         """
         cpp_gen = BaseCppStringClassGenerator()
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         desc = "Determine the correct local language class from the compile switch setting"
         expected_list = cpp_gen.define_function_with_decorations(test_obj.select_function_name,
                                                                  desc,
@@ -171,20 +137,20 @@ class TestClass01StaticLangSelect:
         for index, expected_text in enumerate(expected_list):
             assert test_list[index] == expected_text
 
-    def test007_gen_function_end(self, mocker):
+    def test007_gen_function_end(self):
         """!
         @brief Test gen_function_end
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         assert test_obj.gen_function_end() == "} // end of "+test_obj.select_function_name+"()\n"
 
-    def test008_gen_function(self, mocker):
+    def test008_gen_function(self):
         """!
         @brief Test gen_function
         """
         cpp_gen = BaseCppStringClassGenerator()
         lang_list = LanguageDescriptionList(test_json_list)
-        test_obj = StaticLangSelectFunctionGenerator(self.langfile_setup(mocker, lang_list))
+        test_obj = StaticLangSelectFunctionGenerator(self.langfile_setup(lang_list))
 
         capture_list = test_obj.gen_function()
 
@@ -225,29 +191,29 @@ class TestClass01StaticLangSelect:
         assert capture_list[list_index+3] == "} // end of "+test_obj.select_function_name+"()\n"
         assert capture_list[list_index+4] == "#endif // "+test_obj.def_static_string+"\n"
 
-    def test009_gen_return_function_call(self, mocker):
+    def test009_gen_return_function_call(self):
         """!
         @brief Test gen_return_function_call
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         str_list = test_obj.gen_return_function_call()
         assert len(str_list) == 1
         assert str_list[0] == "    return "+test_obj.select_function_name+"();\n"
 
-    def test010_gen_extern_definition(self, mocker):
+    def test010_gen_extern_definition(self):
         """!
         @brief Test gen_extern_definition
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         assert test_obj.gen_extern_definition() == "extern "+test_obj.base_intf_ret_ptr_type \
                                                    +" "+test_obj.select_function_name+"();\n"
 
-    def test011_gen_unit_test(self, mocker):
+    def test011_gen_unit_test(self):
         """!
         @brief Test gen_unit_test
         """
         lang_list = LanguageDescriptionList(test_json_list)
-        test_obj = StaticLangSelectFunctionGenerator(self.langfile_setup(mocker, lang_list))
+        test_obj = StaticLangSelectFunctionGenerator(self.langfile_setup(lang_list))
         text_list = test_obj.gen_unit_test("get_iso_code")
 
         # Test starting block
@@ -302,22 +268,22 @@ class TestClass01StaticLangSelect:
         assert text_list[text_index] == "#endif // "+test_obj.def_static_string+"\n"
         assert text_index == 25
 
-    def test012_gen_unit_test_function_call(self, mocker):
+    def test012_gen_unit_test_function_call(self):
         """!
         @brief Test gen_unittest_function_call
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         text_list = test_obj.gen_unittest_function_call("check_var")
 
         assert len(text_list) == 1
         assert text_list[0] == "    "+test_obj.base_intf_ret_ptr_type+ \
                                " check_var = "+test_obj.select_function_name+"();\n"
 
-    def test013_get_unittest_extern_include(self, mocker):
+    def test013_get_unittest_extern_include(self):
         """!
         @brief Test get_unittest_extern_include
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         text_list = test_obj.get_unittest_extern_include()
 
         assert len(text_list) == 3
@@ -327,11 +293,11 @@ class TestClass01StaticLangSelect:
                                                    test_obj.select_function_name)
         assert text_list[2] == "#endif // "+test_obj.def_static_string+"\n"
 
-    def test014_get_unittest_file_name(self, mocker):
+    def test014_get_unittest_file_name(self):
         """!
         @brief Test get_unittest_file_name
         """
-        test_obj = StaticLangSelectFunctionGenerator(self.default_setup(mocker))
+        test_obj = StaticLangSelectFunctionGenerator(self.default_setup())
         cpp_name, target_name = test_obj.get_unittest_file_name()
         assert cpp_name == "LocalLanguageSelect_Static_test.cpp"
         assert target_name == "LocalLanguageSelect_Static"
