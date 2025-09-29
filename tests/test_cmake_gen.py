@@ -35,7 +35,7 @@ langfilename = os.path.join(TESTFILEPATH, "teststringlanglist.json")
 strclass_filename = os.path.join(TESTFILEPATH, "teststrdesc.json")
 
 
-projData = {'project_name': "Project",
+proj_data = {'project_name': "Project",
             'version': "1.1.1.1",
             'project_description': "test desc",
             'url': "http://foo.com",
@@ -73,14 +73,14 @@ def test001_constructor():
     """!
     @brief Test the constructor
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
     assert isinstance(proj_gen, GenerateCmakeFile)
 
 def test002_open_file():
     """!
     @brief Test open_file
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     with patch('builtins.open', mock_open()) as mocked_file:
         proj_gen._open_file("baseDirName")
@@ -92,7 +92,7 @@ def test003_open_file_fail(capsys):
     """!
     @brief Test open_file, fail
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     with patch('builtins.open', mock_open()) as mocked_file:
         mocked_file.side_effect = OSError
@@ -106,7 +106,7 @@ def test004_gen_comment_block():
     """!
     @brief Test _gen_comment_block
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
     code_txt = proj_gen._gen_comment_block("Test comment")
     assert len(code_txt) == 3
     assert code_txt[0] == "####\n"
@@ -117,7 +117,7 @@ def test004_gen_header():
     """!
     @brief Test gen_header
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_header("TestProj", "1.2.3.4")
     assert len(code_txt) == 4
@@ -154,7 +154,7 @@ def test005_gen_include_dirs_list():
     """!
     Test gen_include_dirs_list
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt, incname = proj_gen.gen_include_dirs_list("TestProj")
     assert incname == 'TestProjInclude'
@@ -171,9 +171,9 @@ def test006_gen_include_dirs_list_empty():
     """!
     Test gen_include_dirs_list, empty list
     """
-    testprojData = projData
-    testprojData["include_dirs"] = []
-    proj_gen = GenerateCmakeFile(testprojData)
+    test_proj_data = proj_data
+    test_proj_data["include_dirs"] = []
+    proj_gen = GenerateCmakeFile(test_proj_data)
 
     code_txt, incname = proj_gen.gen_include_dirs_list("TestProj")
     assert incname is None
@@ -183,7 +183,7 @@ def test007_gen_source_file_list():
     """!
     Test gen_source_file_list
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt, srcname = proj_gen.gen_source_file_list("TestProj")
     assert srcname == 'TestProjSources'
@@ -200,9 +200,9 @@ def test008_gen_source_file_list_empty():
     """!
     Test gen_source_file_list, empty
     """
-    testprojData = projData
-    testprojData['source_files'] = []
-    proj_gen = GenerateCmakeFile(testprojData)
+    test_proj_data = proj_data
+    test_proj_data['source_files'] = []
+    proj_gen = GenerateCmakeFile(test_proj_data)
 
     code_txt, srcname = proj_gen.gen_source_file_list("TestProj")
     assert srcname is None
@@ -212,9 +212,9 @@ def test009_gen_lib_cmake():
     """!
     Test gen_lib_cmake
     """
-    testprojData = projData
-    testprojData['source_files'] = []
-    proj_gen = GenerateCmakeFile(testprojData)
+    test_proj_data = proj_data
+    test_proj_data['source_files'] = []
+    proj_gen = GenerateCmakeFile(test_proj_data)
 
     code_txt = proj_gen.gen_lib_target("TestProj", 'sources', 'inclist')
     assert len(code_txt) == 6
@@ -230,7 +230,7 @@ def test010_gen_lib_cmake_noinc():
     """!
     Test gen_lib_cmake, no inclide list
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_lib_target("TestProj", 'sources')
     assert len(code_txt) == 5
@@ -245,7 +245,7 @@ def test011_gen_lib_cmake_noinc():
     """!
     Test gen_lib_cmake, no inclide list, no source
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_lib_target("TestProj")
     assert len(code_txt) == 0
@@ -254,7 +254,7 @@ def test012_gen_enable_unittest():
     """!
     Test gen_enable_unittest
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_enable_unittest()
     assert len(code_txt) == 4
@@ -267,7 +267,7 @@ def test013_gen_enable_unittest_google():
     """!
     Test gen_enable_unittest
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_enable_unittest(True)
     assert len(code_txt) == 5
@@ -281,7 +281,7 @@ def test014_gen_unittest_target():
     """!
     Test gen_unittest_target
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_unittest_target('TestSome_test',
                                             ['src/some.cpp', 'test/some_test.cpp'],
@@ -310,7 +310,7 @@ def test015_gen_unittest_target_noinc():
     """!
     Test gen_unittest_target
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_unittest_target('TestSome_test',
                                             ['src/some.cpp', 'test/some_test.cpp'])
@@ -337,7 +337,7 @@ def test016_gen_unittest_target_nosrc():
     """!
     Test gen_unittest_target
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_unittest_target('TestSome_test')
     assert len(code_txt) == 0
@@ -346,7 +346,7 @@ def test017_gen_unittest_target_with_google():
     """!
     Test gen_unittest_target
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_unittest_target('TestSome_test',
                                             ['src/some.cpp', 'test/some_test.cpp'],
@@ -379,7 +379,7 @@ def test018_gen_unittest_target_noinc_with_google():
     """!
     Test gen_unittest_target, no inc, with google
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     code_txt = proj_gen.gen_unittest_target('TestSome_test',
                                             ['src/some.cpp', 'test/some_test.cpp'],
@@ -413,9 +413,9 @@ def test020_generate_cmake():
     @brief Test generate_cmake
     """
     mockfile = MockFile()
-    projData['source_files'] = ["src/some.cpp", "src/some_english.cpp"]
+    proj_data['source_files'] = ["src/some.cpp", "src/some_english.cpp"]
 
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     with patch('builtins.open', mock_open()) as openmock:
         openmock.return_value = mockfile
@@ -431,7 +431,7 @@ def test021_generate_cmake_open_error(capsys):
     """!
     @brief Test generate_cmake
     """
-    proj_gen = GenerateCmakeFile(projData)
+    proj_gen = GenerateCmakeFile(proj_data)
 
     with patch('builtins.open', mock_open()) as openmock:
         openmock.side_effect = OSError
