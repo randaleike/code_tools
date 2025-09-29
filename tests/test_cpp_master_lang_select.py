@@ -27,7 +27,6 @@ Unittest for programmer base tools utility
 import os
 
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
-from code_tools_grocsoftware.base.eula import EulaText
 
 from code_tools_grocsoftware.cpp_gen.string_class_tools import BaseCppStringClassGenerator
 from code_tools_grocsoftware.cpp_gen.windows_lang_select import WindowsLangSelectFunctionGenerator
