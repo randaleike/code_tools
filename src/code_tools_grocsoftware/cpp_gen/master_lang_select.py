@@ -28,34 +28,36 @@ for a language string generation library
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
 from code_tools_grocsoftware.cpp_gen.string_class_tools import BaseCppStringClassGenerator
 
-from code_tools_grocsoftware.base.project_json import ProjectDescription
-from code_tools_grocsoftware.base.json_string_class_description import StringClassDescription
-
 class MasterSelectFunctionGenerator(BaseCppStringClassGenerator):
     """!
     Methods for master language select function generation
     """
-    def __init__(self, project_data:ProjectDescription,
+    def __init__(self, json_project_data:dict,
                  method_name:str = "getLocalParserStringListInterface"):
         """!
         @brief MasterSelectFunctionGenerator constructor
         @param project_data {ProjectDescription} JSON project description data
         @param method_name {string} Function name to be used for generation
         """
-        jsonstringdesc:StringClassDescription = project_data.get_string_data()
-        base_class_name = jsonstringdesc.get_base_class_name()
-        dynamic_compile_switch = jsonstringdesc.get_dynamic_compile_switch()
+        base_class_name = json_project_data['base_class_name']
+        dynamic_compile_switch = json_project_data['compile_switch']
 
         super().__init__(base_class_name,
                          dynamic_compile_switch,
-                         project_data.get_version())
+                         json_project_data['version'])
 
+        ## Source name of the master language class dynamic allocation function
         self.select_function_name = base_class_name+"::"+method_name
+
+        ## include name of the linux language class dynamic allocation function
         self.select_base_function_name = method_name
 
+        ## Function description
         self.brief_desc = "Determine the OS use OS specific functions to determine the " \
                           "correct local language based on the OS specific local language " \
                           "setting and return the correct class object"
+
+        ## CPP Doxygen comment generator
         self.doxy_comment_gen = CDoxyCommentGenerator()
 
     def get_function_name(self)->str:

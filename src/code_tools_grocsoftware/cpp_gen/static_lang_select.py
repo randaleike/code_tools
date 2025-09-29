@@ -25,9 +25,6 @@ for a language string generation library
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #==========================================================================
 
-from code_tools_grocsoftware.base.project_json import ProjectDescription
-from code_tools_grocsoftware.base.json_string_class_description import StringClassDescription
-
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
 from code_tools_grocsoftware.cpp_gen.string_class_tools import BaseCppStringClassGenerator
 
@@ -35,23 +32,28 @@ class StaticLangSelectFunctionGenerator(BaseCppStringClassGenerator):
     """!
     Methods for compile switch determined language select function generation
     """
-    def __init__(self, json_project_data:ProjectDescription):
+    def __init__(self, json_project_data:dict):
         """!
         @brief StaticLangSelectFunctionGenerator constructor
-        @param json_project_data {ProjectDescription} JSON project description data
+        @param json_project_data {dict} JSON project description data
         """
-        jsonstringdesc:StringClassDescription = json_project_data.get_string_data()
-        base_class_name = jsonstringdesc.get_base_class_name()
-        dynamic_compile_switch = jsonstringdesc.get_dynamic_compile_switch()
+        base_class_name = json_project_data['base_class_name']
+        dynamic_compile_switch = json_project_data['compile_switch']
 
         super().__init__(base_class_name,
                          dynamic_compile_switch,
-                         json_project_data.get_version())
+                         json_project_data['version'])
 
+        ## Function name
         self.select_function_name = "get"+base_class_name+"_Static"
 
+        ## Static compile string
         self.def_static_string = "!defined("+dynamic_compile_switch+")"
-        self.lang_json_data = json_project_data.get_lang_data()
+
+        ## Json language data list object
+        self.lang_json_data = json_project_data['language_data']
+
+        ## CPP Doxygen comment generator
         self.doxy_comment_gen = CDoxyCommentGenerator()
 
     def get_function_name(self)->str:

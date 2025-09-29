@@ -27,25 +27,39 @@ for a language string generation library
 
 import os
 
-from code_tools_grocsoftware.base.project_json import ProjectDescription
-from code_tools_grocsoftware.cpp_gen.project_file_gen import ProjectFileGenerator
-
 class GenerateCmakeFile():
     """!
     Class takes the GenerateLangFiles data and generates the CMakeLists.txt
     file.
     """
-    def __init__(self, project_files:ProjectFileGenerator):
+    def __init__(self, project_data:dict):
         """!
         @brief GenerateCmakeFile constructor
-
-        @param project_files {ProjectFileGenerator} Generated files
-        @param url {str} URL for the project
-        @param description {str} Description of the project
+        @param project_data {dict} - JSON project description data
         """
-        ## Project file data
-        self.file_gen = project_files
-        self.proj_data:ProjectDescription = project_files.get_project_data()
+        ## Project data dictionary
+        self.project_name = project_data['project_name']
+
+        ## Project version
+        self.project_ver = project_data['version']
+
+        ## Project description
+        self.description = project_data["project_description"]
+
+        ## Project url string
+        self.url = project_data['url']
+
+        ## Project include directory list
+        self.inc_dir_list = project_data['include_dirs']
+
+        ## Project source files
+        self.lib_source_list = project_data['source_files']
+
+        ## Project unit test data tuples
+        self.unit_test_list = project_data['unit_tests']
+
+        ## Project OS selection unit test tuples
+        self.select_unit_test_list = project_data['select_unit_test']
 
     def _open_file(self, base_dir:str):
         """!
@@ -107,7 +121,7 @@ class GenerateCmakeFile():
         """
         cmake_txt = []
         inclst_name = None
-        incdir_list = self.file_gen.get_include_dirs()
+        incdir_list = self.inc_dir_list
 
         if incdir_list:
             inclst_name = project_name+"Include"
@@ -129,7 +143,7 @@ class GenerateCmakeFile():
         """
         cmake_txt = []
         srclst_name = None
-        srclist = self.file_gen.get_source_fnames()
+        srclist = self.lib_source_list
 
         if srclist:
             srclst_name = project_name+"Sources"
@@ -253,10 +267,10 @@ class GenerateCmakeFile():
         if not cmake_file:
             return False
 
-        project_name = self.proj_data.get_project_name()
-        project_ver = self.proj_data.get_version_num()
-        description = self.proj_data.get_description()
-        url = self.proj_data.get_url()
+        project_name = self.project_name
+        project_ver = self.project_ver
+        description = self.description
+        url = self.url
 
         # Generate the header
         cmake_txt = self.gen_header(project_name, project_ver, description, url)
@@ -286,7 +300,7 @@ class GenerateCmakeFile():
         cmake_file.write("\n")  # whitespace for readability
 
         # Add the language unit tests
-        unttest_list = self.file_gen.get_lang_unittest_set_names()
+        unttest_list = self.unit_test_list
         for srcfile, tstfile, target in unttest_list:
             cmake_txt = self.gen_unittest_target(target,
                                                  srclst=[srcfile, tstfile],
@@ -297,7 +311,7 @@ class GenerateCmakeFile():
             cmake_file.write("\n")  # whitespace for readability
 
         # Add the OS selection unit tests
-        unttest_list = self.file_gen.get_select_unittest_set_names()
+        unttest_list = self.select_unit_test_list
         for tstfile, target in unttest_list:
             cmake_txt = self.gen_unittest_target(target,
                                                  srclst=["${"+srclst_name+"}", tstfile],
@@ -306,13 +320,6 @@ class GenerateCmakeFile():
 
             cmake_file.writelines(cmake_txt)
             cmake_file.write("\n")  # whitespace for readability
-
-        # Add the base file unit tests
-        tstfile, target = self.file_gen.get_base_unittest_set_names()
-        cmake_txt = self.gen_unittest_target(target,
-                                            srclst=["${"+srclst_name+"}", tstfile],
-                                            inclst_name=inclst_name,
-                                            enable_googletest=enable_googletest)
 
         cmake_file.writelines(cmake_txt)
         cmake_file.write("\n")  # whitespace for readability

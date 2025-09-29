@@ -8,11 +8,12 @@ var searchData=
   ['block_5fend_5',['block_end',['../classbase_1_1doxygen__gen__tools_1_1DoxyCommentGenerator.html#a2afaeab37b5b4484e19f1ff726610f66',1,'base::doxygen_gen_tools::DoxyCommentGenerator']]],
   ['block_5fline_5fstart_6',['block_line_start',['../classbase_1_1doxygen__gen__tools_1_1DoxyCommentGenerator.html#a7b6694aba29b3229419ed2c50c2fb71d',1,'base::doxygen_gen_tools::DoxyCommentGenerator']]],
   ['block_5fstart_7',['block_start',['../classbase_1_1doxygen__gen__tools_1_1DoxyCommentGenerator.html#a48d804d74607c73cdcb6b7bf936b3f45',1,'base::doxygen_gen_tools::DoxyCommentGenerator']]],
-  ['build_5fcomment_5fblock_5ffooter_8',['build_comment_block_footer',['../classbase_1_1comment__gen__tools_1_1CommentGenerator.html#a44d5df15a93667f0935d504f3126b85a',1,'base::comment_gen_tools::CommentGenerator']]],
-  ['build_5fcomment_5fblock_5fheader_9',['build_comment_block_header',['../classbase_1_1comment__gen__tools_1_1CommentGenerator.html#a113f2e095aa45d7fe25215d7a1e71494',1,'base::comment_gen_tools::CommentGenerator']]],
-  ['build_5fdict_5fmod_5fvalue_10',['build_dict_mod_value',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a2f430002888e4e508e646fa59576f69a',1,'base::param_return_tools::ParamRetDict']]],
-  ['build_5fparam_5fdict_11',['build_param_dict',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#ad3868d4a6669960e1c17c86013d1999f',1,'base::param_return_tools::ParamRetDict']]],
-  ['build_5fparam_5fdict_5fwith_5fmod_12',['build_param_dict_with_mod',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a9615bfcc8b6ac0940f110180a03b332d',1,'base::param_return_tools::ParamRetDict']]],
-  ['build_5freturn_5fdict_13',['build_return_dict',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a03c4e98264c0a4a5ba63d4b1a502f9d6',1,'base::param_return_tools::ParamRetDict']]],
-  ['build_5freturn_5fdict_5fwith_5fmod_14',['build_return_dict_with_mod',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a6b1fe3bd4732229606121b91c2c8632f',1,'base::param_return_tools::ParamRetDict']]]
+  ['brief_5fdesc_8',['brief_desc',['../classcpp__gen_1_1master__lang__select_1_1MasterSelectFunctionGenerator.html#a2197833bb8effa2ccd07363db5ca8e17',1,'cpp_gen::master_lang_select::MasterSelectFunctionGenerator']]],
+  ['build_5fcomment_5fblock_5ffooter_9',['build_comment_block_footer',['../classbase_1_1comment__gen__tools_1_1CommentGenerator.html#a44d5df15a93667f0935d504f3126b85a',1,'base::comment_gen_tools::CommentGenerator']]],
+  ['build_5fcomment_5fblock_5fheader_10',['build_comment_block_header',['../classbase_1_1comment__gen__tools_1_1CommentGenerator.html#a113f2e095aa45d7fe25215d7a1e71494',1,'base::comment_gen_tools::CommentGenerator']]],
+  ['build_5fdict_5fmod_5fvalue_11',['build_dict_mod_value',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a2f430002888e4e508e646fa59576f69a',1,'base::param_return_tools::ParamRetDict']]],
+  ['build_5fparam_5fdict_12',['build_param_dict',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#ad3868d4a6669960e1c17c86013d1999f',1,'base::param_return_tools::ParamRetDict']]],
+  ['build_5fparam_5fdict_5fwith_5fmod_13',['build_param_dict_with_mod',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a9615bfcc8b6ac0940f110180a03b332d',1,'base::param_return_tools::ParamRetDict']]],
+  ['build_5freturn_5fdict_14',['build_return_dict',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a03c4e98264c0a4a5ba63d4b1a502f9d6',1,'base::param_return_tools::ParamRetDict']]],
+  ['build_5freturn_5fdict_5fwith_5fmod_15',['build_return_dict_with_mod',['../classbase_1_1param__return__tools_1_1ParamRetDict.html#a6b1fe3bd4732229606121b91c2c8632f',1,'base::param_return_tools::ParamRetDict']]]
 ];
