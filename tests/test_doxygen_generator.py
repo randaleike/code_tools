@@ -505,7 +505,7 @@ class UnittestDoxygenCommentBlock:
                                                            None,
                                                            block_indent=4)
 
-        assert len(tst_str_lst) == 7
+        assert len(tst_str_lst) == 6
         assert tst_str_lst[0] == prefix+self.expected_block_start+"\n"
         assert tst_str_lst[1] == blockprefix+"@brief Brief method description\n"
         assert tst_str_lst[2] == blockprefix+"\n"
@@ -529,8 +529,7 @@ class UnittestDoxygenCommentBlock:
 
         assert tst_str_lst[3] == param1_exp
         assert tst_str_lst[4] == param2_exp
-        assert tst_str_lst[5] == blockprefix+"\n"
-        assert tst_str_lst[6] == prefix+self.expected_block_end+"\n"
+        assert tst_str_lst[5] == prefix+self.expected_block_end+"\n"
 
     def test23_gen_method_doc_empty_param_list(self):
         """!
@@ -566,11 +565,10 @@ class UnittestDoxygenCommentBlock:
                                                            None,
                                                            block_indent=4)
 
-        assert len(tst_str_lst) == 4
+        assert len(tst_str_lst) == 3
         assert tst_str_lst[0] == prefix+self.expected_block_start+"\n"
         assert tst_str_lst[1] == blockprefix+"@brief Brief method description\n"
-        assert tst_str_lst[2] == blockprefix+"\n"
-        assert tst_str_lst[3] == prefix+self.expected_block_end+"\n"
+        assert tst_str_lst[2] == prefix+self.expected_block_end+"\n"
 
     def test25_gen_long_none(self):
         """!

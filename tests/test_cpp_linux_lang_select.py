@@ -207,7 +207,7 @@ class TestClass01LinuxLangSelect:
                                                   +cpp_gen._gen_make_ptr_return_statement(lang_name)
             assert capture_list[list_offset+3] == "        }\n"
 
-        assert capture_list[31] == "        else //unknown language code, use default language\n"
+        assert capture_list[31] == "        else // Unknown language, use default language\n"
         assert capture_list[32] == "        {\n"
         default_lang, _ = lang_list.get_default_data()
         assert capture_list[33] == "            " \
@@ -247,20 +247,19 @@ class TestClass01LinuxLangSelect:
         doxy_body = doxy_gen.gen_doxy_method_comment(doxy_desc, [])
 
         str_list = test_obj._gen_unittest_test("Foo", "env_lang", "en", "get_iso_code")
-        assert len(str_list) == 11
+        assert len(str_list) == 10
         assert str_list[0] == doxy_body[0]
         assert str_list[1] == doxy_body[1]
         assert str_list[2] == doxy_body[2]
-        assert str_list[3] == doxy_body[3]
 
-        assert str_list[4] == "TEST(LinuxSelectFunction, Foo)\n"
-        assert str_list[5] == "{\n"
-        assert str_list[6] == "    // Generate the test language string object\n"
-        assert str_list[7] == "    std::string test_lang_code = \"env_lang\";\n"
-        assert str_list[8] == "    "+test_obj.base_intf_ret_ptr_type+" test_var = " \
+        assert str_list[3] == "TEST(LinuxSelectFunction, Foo)\n"
+        assert str_list[4] == "{\n"
+        assert str_list[5] == "    // Generate the test language string object\n"
+        assert str_list[6] == "    std::string test_lang_code = \"env_lang\";\n"
+        assert str_list[7] == "    "+test_obj.base_intf_ret_ptr_type+" test_var = " \
                               +test_obj.select_function_name+"(test_lang_code.c_str());\n"
-        assert str_list[9] == "    EXPECT_STREQ(\"en\", test_var->get_iso_code().c_str());\n"
-        assert str_list[10] == "}\n"
+        assert str_list[8] == "    EXPECT_STREQ(\"en\", test_var->get_iso_code().c_str());\n"
+        assert str_list[9] == "}\n"
 
     def test010_gen_extern_definition(self):
         """!
@@ -281,7 +280,7 @@ class TestClass01LinuxLangSelect:
         text_list = test_obj.gen_unit_test("get_iso_code")
 
         # Test starting block
-        assert len(text_list) == 425
+        assert len(text_list) == 390
         assert text_list[0] == "#if "+test_obj.def_os_str+"\n"
         assert text_list[1] == "\n"
         assert text_list[2] == "#include <cstdlib>\n"
@@ -334,8 +333,8 @@ class TestClass01LinuxLangSelect:
         text_index += len(expected_test_text)
 
         # Match end
-        assert text_list[424] == "#endif // "+test_obj.def_os_str+"\n"
-        assert text_index == 424
+        assert text_index == 389
+        assert text_list[389] == "#endif // "+test_obj.def_os_str+"\n"
 
     def test012_gen_unit_test_function_call(self):
         """!

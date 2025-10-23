@@ -128,14 +128,20 @@ class StaticLangSelectFunctionGenerator(BaseCppStringClassGenerator):
             function_body.append(body_indent+self._gen_make_ptr_return_statement(lang_name))
 
         # Add the final #else case
-        function_body.append("  #else //undefined language compile switch, use default\n")
+        comment = self.comment_gen.generate_single_line_comment("undefined language " \
+                                                                "compile switch, use default")
+        function_body.append("  #else "+comment+"\n")
         errstr = "#error one of the language compile switches must be defined"
         function_body.append(body_indent+errstr+"\n")
-        function_body.append("  #endif //end of language #if/#elifcompile switch chain\n")
+
+        comment = self.comment_gen.generate_single_line_comment("end of language #if/" \
+                                                                "#elifcompile switch chain")
+        function_body.append("  #endif "+comment+"\n")
 
         # Complete the function
         function_body.append(self.gen_function_end())
-        function_body.append("#endif // "+self.def_static_string+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_static_string)
+        function_body.append("#endif "+comment+"\n")
         return function_body
 
     def gen_return_function_call(self, indent:int = 4)->list:
@@ -190,19 +196,24 @@ class StaticLangSelectFunctionGenerator(BaseCppStringClassGenerator):
             testblkname = "StaticSelectFunction"+lang_name.capitalize()
             test_body.append("TEST("+testblkname+", CompileSwitchedValue)\n")
             test_body.append("{\n")
-            test_body.append(body_indent+"// Generate the test language string object\n")
+            comment = self.comment_gen.generate_single_line_comment("Generate the test " \
+                                                                    "language string object")
+            test_body.append(body_indent+comment+"\n")
             test_body.append(body_indent+test_var_decl+" = "+self.select_function_name+"();\n")
             getisoname = self.lang_json_data.get_iso_code_data(lang_name)
             test_body.append(body_indent+"EXPECT_STREQ(\""+getisoname+"\", "+expected_val+");\n")
             # Complete the function
             test_body.append("}\n")
-            test_body.append("#endif //end of #if defined("+switch+")\n")
+            comment = self.comment_gen.generate_single_line_comment("end of test for #if " \
+                                                                    "defined("+switch+")")
+            test_body.append("#endif "+comment+"\n")
             test_body.append("\n") # whitespace for readability
 
             unittest_text.extend(test_body)
 
         # Generate block end code
-        unittest_text.append("#endif // "+self.def_static_string+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_static_string)
+        unittest_text.append("#endif "+comment+"\n")
         return unittest_text
 
     def gen_unittest_function_call(self, check_var_name:str, indent:int = 4)->list:
@@ -229,7 +240,8 @@ class StaticLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         inc_block = []
         inc_block.append("#if "+self.def_static_string+"\n")
         inc_block.append(self.gen_extern_definition())
-        inc_block.append("#endif // "+self.def_static_string+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_static_string)
+        inc_block.append("#endif "+comment+"\n")
         return inc_block
 
     def get_unittest_file_name(self)->str:

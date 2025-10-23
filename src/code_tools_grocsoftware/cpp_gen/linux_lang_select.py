@@ -109,7 +109,8 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         function_body.append(self.gen_include("<cstdlib>"))
         function_body.append(self.gen_include("<regex>"))
         function_body.append("\n")  # whitespace for readability
-        function_body.append("// NOLINTBEGIN\n\n")
+        comment = self.comment_gen.generate_single_line_comment("NOLINTBEGIN")
+        function_body.append(comment+"\n\n")
 
         # Generate function doxygen comment and start
         function_body.extend(self.gen_function_define())
@@ -117,20 +118,23 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         # Start function body generation
         param_name = ParamRetDict.get_param_name(self.param_dict_list[0])
         body_indent = "".rjust(self.level_tab_size, " ")
-        function_body.append(body_indent+"// Check for valid input\n")
+        comment = self.comment_gen.generate_single_line_comment("Check for valid input")
+        function_body.append(body_indent+comment+"\n")
         function_body.append(body_indent+"if (nullptr != "+param_name+")\n")
         function_body.append(body_indent+"{\n")
 
         # Generate if/else if chain for each language in the dictionary
         if1_indent = body_indent+"".rjust(self.level_tab_size, " ")
-        function_body.append(if1_indent+"// Break the string into its components\n")
+        comment = self.comment_gen.generate_single_line_comment("Break the string into its components")
+        function_body.append(if1_indent+comment+"\n")
         function_body.append(if1_indent+"std::cmatch search_match;\n")
         regexstr = "\"^([a-z]{2})_([A-Z]{2})\\\\.(UTF-[0-9]{1,2})\""
         function_body.append(if1_indent+"std::regex search_regex("+regexstr+");\n")
         paramstr = param_name+", search_match, search_regex"
         function_body.append(if1_indent+"bool matched = std::regex_match("+paramstr+");\n")
         function_body.append("\n")  # whitespace for readability
-        function_body.append(if1_indent+"// Determine the language\n")
+        comment = self.comment_gen.generate_single_line_comment("Determine the language")
+        function_body.append(if1_indent+comment+"\n")
 
         if2_indent = if1_indent+"".rjust(self.level_tab_size, " ")
         first_check = True
@@ -154,22 +158,27 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
 
         # Add the final else (unknown language) case
         default_lang, _ = self.lang_json_data.get_default_data()
-        function_body.append(if1_indent+"else //unknown language code, use default language\n")
+        comment = self.comment_gen.generate_single_line_comment("Unknown language, use default language")
+        function_body.append(if1_indent+"else "+comment+"\n")
         function_body.append(if1_indent+"{\n")
         function_body.append(if2_indent+self._gen_make_ptr_return_statement(default_lang))
         function_body.append(if1_indent+"}\n")
 
         # Add the else if nullptr case
         function_body.append(body_indent+"}\n")
-        function_body.append(body_indent+"else // null pointer input, use default language\n")
+        comment = self.comment_gen.generate_single_line_comment("null pointer input, use default language")
+        function_body.append(body_indent+"else "+comment+"\n")
         function_body.append(body_indent+"{\n")
         function_body.append(if1_indent+self._gen_make_ptr_return_statement(default_lang))
-        function_body.append(body_indent+"} // end of if(nullptr != "+param_name+")\n")
+        comment = self.comment_gen.generate_single_line_comment("end of if(nullptr != "+param_name+")")
+        function_body.append(body_indent+"} "+comment+"\n")
 
         # Complete the function
         function_body.append(self.gen_function_end())
-        function_body.append("// NOLINTEND\n")
-        function_body.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment("NOLINTEND")
+        function_body.append(comment+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        function_body.append("#endif "+comment+"\n")
         return function_body
 
     def gen_return_function_call(self, indent:int = 4)->list:
@@ -218,7 +227,8 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         test_var_test = test_var+"->"+get_iso_method+"().c_str()"
         test_body.append("TEST("+test_block_name+", "+test_name+")\n")
         test_body.append("{\n")
-        test_body.append(body_indent+"// Generate the test language string object\n")
+        comment = self.comment_gen.generate_single_line_comment('Generate the test language string object')
+        test_body.append(body_indent+comment+"\n")
         test_body.append(body_indent+"std::string test_lang_code = \""+linux_env_string+"\";\n")
         declstr = test_var_decl+" = "+self.select_function_name+"(test_lang_code.c_str());"
         test_body.append(body_indent+declstr+"\n")
@@ -290,7 +300,8 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         unittest_block.extend(unknown_lang_body)
 
         # Generate block end code
-        unittest_block.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        unittest_block.append("#endif "+comment+"\n")
         return unittest_block
 
     def gen_unittest_function_call(self, check_var_name:str, indent:int = 4)->list:
@@ -330,7 +341,8 @@ class LinuxLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         inc_block.append("#if "+self.def_os_str+"\n")
         inc_block.append(self.gen_include("<cstdlib>"))
         inc_block.append(self.gen_extern_definition())
-        inc_block.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        inc_block.append("#endif "+comment+"\n")
         return inc_block
 
     def get_unittest_file_name(self)->str:

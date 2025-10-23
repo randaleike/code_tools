@@ -47,7 +47,7 @@ class Test01CppFilehelper:
 
         assert helper.copyright_generator is not None
         assert helper.doxy_comment_gen is not None
-        assert helper.header_comment_gen is not None
+        assert helper.comment_gen is not None
         assert helper.level_tab_size == 4
 
         assert len(list(helper.type_xlation_dict.keys())) == 6
@@ -768,14 +768,13 @@ class Test01CppFilehelper:
         helper = GenerateTypeScriptFileHelper()
 
         test_text = helper.gen_class_default_constructor("MyTestClassName")
-        assert len(test_text) == 7
+        assert len(test_text) == 6
         assert test_text[0] == "        /**\n"
         assert test_text[1] == "         * @brief Construct a new MyTestClassName object\n"
-        assert test_text[2] == "         * \n"
-        assert test_text[3] == "         */\n"
-        assert test_text[4] == "        public constructor()\n"
-        assert test_text[5] == "        {//! @todo Implement code }\n"
-        assert test_text[6] == "\n"
+        assert test_text[2] == "         */\n"
+        assert test_text[3] == "        public constructor()\n"
+        assert test_text[4] == "        {//! @todo Implement code }\n"
+        assert test_text[5] == "\n"
 
     def test39_gen_class_default_contrutor_no_doxy(self):
         """!
@@ -799,17 +798,16 @@ class Test01CppFilehelper:
         params = [ParamRetDict.build_param_dict_with_mod("one", "string", "Parameter one", 0),
                   ParamRetDict.build_param_dict_with_mod("two", "integer", "Parameter two", 0)]
         test_text = helper.gen_class_default_constructor("MyTestClassName", param_list=params)
-        assert len(test_text) == 10
+        assert len(test_text) == 9
         assert test_text[0] == "        /**\n"
         assert test_text[1] == "         * @brief Construct a new MyTestClassName object\n"
         assert test_text[2] == "         * \n"
         assert test_text[3] == "         * @param one {string} Parameter one\n"
         assert test_text[4] == "         * @param two {number} Parameter two\n"
-        assert test_text[5] == "         * \n"
-        assert test_text[6] == "         */\n"
-        assert test_text[7] == "        public constructor(one:string, two:number)\n"
-        assert test_text[8] == "        {//! @todo Implement code }\n"
-        assert test_text[9] == "\n"
+        assert test_text[5] == "         */\n"
+        assert test_text[6] == "        public constructor(one:string, two:number)\n"
+        assert test_text[7] == "        {//! @todo Implement code }\n"
+        assert test_text[8] == "\n"
 
     def test41_gen_class_default_construtor_no_doxy_input_params(self):
         """!

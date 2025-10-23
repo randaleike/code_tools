@@ -25,6 +25,7 @@ Unittest for programmer base tools utility
 #==========================================================================
 
 import os
+import pytest
 from unittest.mock import patch
 
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
@@ -453,7 +454,77 @@ def test019_write_src_property_methods_with_list():
             for i, line in enumerate(expected):
                 assert mock_file.writedata[i] == line
 
-def test020_gen_stream_code():
+def test20_assemble_stream():
+    """!
+    @brief Test assemble_parsed_str_data(), simple, one param, no quotes
+    """
+    param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
+                    (TransTxtParser.parsed_type_param, "paramName")]
+    class_gen = GenerateLangFiles(MockProjectDescription())
+    out_str = class_gen._assemble_stream(param_list)
+    assert out_str == ' << "Simple text with " << paramName'
+
+def test21_assemble_stream_quotes():
+    """!
+    @brief Test assemble_parsed_str_data(), simple, one param, quotes
+    """
+    param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
+                    (TransTxtParser.parsed_type_special, "'"),
+                    (TransTxtParser.parsed_type_param, "paramName"),
+                    (TransTxtParser.parsed_type_special, "'")]
+    class_gen = GenerateLangFiles(MockProjectDescription())
+    out_str = class_gen._assemble_stream(param_list)
+    assert out_str == ' << "Simple text with \'" << paramName << "\'"'
+
+def test22_assemble_stream_quotes_multiple():
+    """!
+    @brief Test assemble_parsed_str_data(), simple, one param, quotes
+    """
+    param_list = [(TransTxtParser.parsed_type_text, "Multiple text with "),
+                    (TransTxtParser.parsed_type_special, '"'),
+                    (TransTxtParser.parsed_type_param, "param_name1"),
+                    (TransTxtParser.parsed_type_special, '"'),
+                    (TransTxtParser.parsed_type_text, " and "),
+                    (TransTxtParser.parsed_type_param, "param_name2")]
+    class_gen = GenerateLangFiles(MockProjectDescription())
+    out_str = class_gen._assemble_stream(param_list)
+    expstr = ' << "Multiple text with \\"'
+    expstr += '" << param_name1 << "\\" and " << param_name2'
+    assert out_str == expstr
+
+def test23_assemble_stream_quotes_multiple_stream_spec():
+    """!
+    @brief Test assemble_parsed_str_data(), simple, one param, quotes,
+            non-default stream operator
+    """
+    param_list = [(TransTxtParser.parsed_type_text, "Multiple text with "),
+                    (TransTxtParser.parsed_type_special, "'"),
+                    (TransTxtParser.parsed_type_param, "param_name1"),
+                    (TransTxtParser.parsed_type_special, "'"),
+                    (TransTxtParser.parsed_type_text, " and "),
+                    (TransTxtParser.parsed_type_special, "{"),
+                    (TransTxtParser.parsed_type_param, "param_name2"),
+                    (TransTxtParser.parsed_type_special, "}"),
+                    (TransTxtParser.parsed_type_special, "\\"),
+                    (TransTxtParser.parsed_type_text, "n")]
+    class_gen = GenerateLangFiles(MockProjectDescription())
+    out_str = class_gen._assemble_stream(param_list)
+    assert out_str == " << \"Multiple text with '\" << param_name1 << \"' and {\" << param_name2 << \"}\\n\""
+
+def test24_assemble_stream_fail(capsys):
+    """!
+    @brief Test assemble_parsed_str_data(), simple, one param, no quotes
+    """
+    param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
+                    (TransTxtParser.parsed_type_param, "paramName"),
+                    ('Unknown', "paramName")]
+
+    with pytest.raises(TypeError):
+        output = capsys.readouterr()
+        TransTxtParser.assemble_stream(param_list)
+        assert output.err == "Unknown string description tuple type: Unknown\n"
+
+def test025_gen_stream_code():
     """!
     @brief Test gen_stream_code method with text value
     """
@@ -466,7 +537,7 @@ def test020_gen_stream_code():
     expected += "; return parserstr.str();"
     assert class_gen._gen_stream_code(stream_data) == expected
 
-def test021_write_inc_translate_methods_base():
+def test026_write_inc_translate_methods_base():
     """!
     @brief Test write_inc_translate_methods method with text value
     """
@@ -506,7 +577,7 @@ def test021_write_inc_translate_methods_base():
             for i, line in enumerate(expected):
                 assert mock_file.writedata[i] == line
 
-def test022_write_inc_translate_methods_notbase():
+def test027_write_inc_translate_methods_notbase():
     """!
     @brief Test write_inc_translate_methods method with languge value
     """
@@ -545,7 +616,7 @@ def test022_write_inc_translate_methods_notbase():
             for i, line in enumerate(expected):
                 assert mock_file.writedata[i] == line
 
-def test023_write_src_translate_methods_no_params():
+def test028_write_src_translate_methods_no_params():
     """!
     @brief Test write_src_translate_methods method no param
     """
@@ -593,7 +664,7 @@ def test023_write_src_translate_methods_no_params():
                 for i, line in enumerate(expected):
                     assert mock_file.writedata[i] == line
 
-def test024_write_src_translate_methods_with_params():
+def test029_write_src_translate_methods_with_params():
     """!
     @brief Test write_src_translate_methods method with params
     """

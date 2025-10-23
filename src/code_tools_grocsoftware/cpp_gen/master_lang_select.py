@@ -116,12 +116,14 @@ class MasterSelectFunctionGenerator(BaseCppStringClassGenerator):
             function_body.extend(os_selector.gen_return_function_call(body_indent))
 
         # Add the #else case
-        function_body.append("#else // not defined os\n")
+        comment = self.comment_gen.generate_single_line_comment("not defined os")
+        function_body.append("#else "+comment+"\n")
         errmsg = "#error No language generation method defined for this OS\n"
         function_body.append(body_prefix+errmsg)
 
         # Complete the function
-        function_body.append("#endif // defined os\n")
+        comment = self.comment_gen.generate_single_line_comment("defined os")
+        function_body.append("#endif "+comment+"\n")
         function_body.append(self.gen_function_end())
         return function_body
 
@@ -170,21 +172,25 @@ class MasterSelectFunctionGenerator(BaseCppStringClassGenerator):
                 first_os = False
             else:
                 test_body.append("#elif "+os_selector.get_os_define()+"\n")
-            test_body.append(body_indent+"// Get the expected value\n")
+            comment = self.comment_gen.generate_single_line_comment('Get the expected value')
+            test_body.append(body_indent+comment+"\n")
             test_body.extend(os_selector.gen_unittest_function_call(expected_parser,
                                                                     body_indent_idx))
 
         # Add the #else case
-        test_body.append("#else // not defined os\n")
+        comment = self.comment_gen.generate_single_line_comment("not defined os")
+        test_body.append("#else "+comment+"\n")
         test_body.append(body_indent+"#error No language generation defined for this OS\n")
 
         # Complete the function
-        test_body.append("#endif // defined os\n")
+        comment = self.comment_gen.generate_single_line_comment("defined os")
+        test_body.append("#endif "+comment+"\n")
         get_expected_val = expected_parser+"->"+get_iso_method+"().c_str()"
         expected_val = test_var+"->"+get_iso_method+"().c_str()"
         test_body.append("\n") # whitespace for readability
 
-        test_body.append(body_indent+"// Generate the test language string object\n")
+        comment = self.comment_gen.generate_single_line_comment('Generate the test language string object')
+        test_body.append(body_indent+comment+"\n")
         test_body.append(body_indent+test_var_decl+" = "+self.select_function_name+"();\n")
         test_body.append(body_indent+"EXPECT_STREQ("+get_expected_val+", "+expected_val+");\n")
         test_body.append(self.gen_function_end())

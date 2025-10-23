@@ -136,7 +136,7 @@ class GenerateLangFiles(BaseCppStringClassGenerator):
 
         if ParamRetDict.is_return_list(property_return):
             # List case
-            code_text.append(self.gen_function_ret_type(property_return)+"returnData;")
+            code_text.append(self.gen_function_ret_type(property_return)+" returnData;")
             data_list = self.json_lang_data.get_property_data(lang_name, property_name)
 
             # Determine data type
@@ -226,19 +226,6 @@ class GenerateLangFiles(BaseCppStringClassGenerator):
                         cppfile.writelines([body_indent+line+"\n"])
                     cppfile.writelines(["}\n"])
 
-    def _gen_stream_code(self, stream_data:list)->str:
-        """!
-        @brief Generate the string output code
-        @param stream_data {tuple list} Stream output tuple list
-        @return string - Inline code
-        """
-        stream_name = "parserstr"
-        stream_str = self.type_xlation_dict['strstream']+" "+stream_name+"; "
-        stream_str += stream_name
-        stream_str += TransTxtParser.assemble_stream(stream_data, "<<")
-        stream_str += "; return "+stream_name+".str();"
-        return stream_str
-
     def _write_inc_translate_methods(self, hfile, base:bool=False):
         """!
         @brief Write the property method definitions
@@ -307,7 +294,7 @@ class GenerateLangFiles(BaseCppStringClassGenerator):
 
             # Get the language data replacements
             stream_data = self.json_str_data.get_tranlate_method_text_data(name, target_lang)
-            code_text = self._gen_stream_code(stream_data)
+            code_text = self.gen_stream_code(stream_data)
 
             # Output code body
             cppfile.writelines(["{"+code_text+"}\n"])

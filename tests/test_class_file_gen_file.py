@@ -139,7 +139,7 @@ def test002_write_inc_file_lang():
     class_gen.write_inc_file(mock_file, "english")
 
     assert len(mock_file.mock_calls) == 16
-    assert len(mock_file.writedata) == 75
+    assert len(mock_file.writedata) == 71
 
 def test003_write_inc_file_with_group():
     """!
@@ -276,7 +276,7 @@ def test030_write_lang_src_file():
     class_gen.write_base_unittest_file(mock_file)
 
     assert len(mock_file.mock_calls) == 9
-    assert len(mock_file.writedata) == 55
+    assert len(mock_file.writedata) == 54
 
 def test031_write_base_unittest_file_with_group():
     """!
@@ -295,7 +295,7 @@ def test031_write_base_unittest_file_with_group():
             class_gen.write_base_unittest_file(mock_file)
 
             assert len(mock_file.mock_calls) == 13
-            assert len(mock_file.writedata) == 72
+            assert len(mock_file.writedata) == 71
 
 def test032_write_base_unittest_file_with_using():
     """!
@@ -311,7 +311,7 @@ def test032_write_base_unittest_file_with_using():
         class_gen.write_base_unittest_file(mock_file)
 
         assert len(mock_file.mock_calls) == 11
-        assert len(mock_file.writedata) == 57
+        assert len(mock_file.writedata) == 56
 
 def test040_write_selection_unittest_file():
     """!
@@ -322,7 +322,7 @@ def test040_write_selection_unittest_file():
     class_gen.write_selection_unittest_file(mock_file, class_gen.os_lang_sel_list[0])
 
     assert len(mock_file.mock_calls) == 9
-    assert len(mock_file.writedata) == 449
+    assert len(mock_file.writedata) == 414
 
 def test041_write_selection_unittest_file_with_group():
     """!
@@ -341,7 +341,7 @@ def test041_write_selection_unittest_file_with_group():
             class_gen.write_selection_unittest_file(mock_file, class_gen.os_lang_sel_list[0])
 
             assert len(mock_file.mock_calls) == 13
-            assert len(mock_file.writedata) == 466
+            assert len(mock_file.writedata) == 431
 
 def test042_write_selection_unittest_file_with_using():
     """!
@@ -357,7 +357,7 @@ def test042_write_selection_unittest_file_with_using():
         class_gen.write_selection_unittest_file(mock_file, class_gen.os_lang_sel_list[0])
 
         assert len(mock_file.mock_calls) == 11
-        assert len(mock_file.writedata) == 451
+        assert len(mock_file.writedata) == 416
 
 def test050_write_lang_unittest_file():
     """!
@@ -369,7 +369,7 @@ def test050_write_lang_unittest_file():
     class_gen.write_lang_unittest_file(mock_file, "english")
 
     assert len(mock_file.mock_calls) == 10
-    assert len(mock_file.writedata) == 37
+    assert len(mock_file.writedata) == 43
 
 def test051_write_lang_unittest_file_with_group():
     """!
@@ -389,7 +389,7 @@ def test051_write_lang_unittest_file_with_group():
             class_gen.write_lang_unittest_file(mock_file, "english")
 
             assert len(mock_file.mock_calls) == 14
-            assert len(mock_file.writedata) == 54
+            assert len(mock_file.writedata) == 60
 
 def test052_write_lang_unittest_file_with_using():
     """!
@@ -406,7 +406,7 @@ def test052_write_lang_unittest_file_with_using():
         class_gen.write_lang_unittest_file(mock_file, "english")
 
         assert len(mock_file.mock_calls) == 12
-        assert len(mock_file.writedata) == 39
+        assert len(mock_file.writedata) == 45
 
 def test060_generate_property_unittest():
     """!
@@ -433,13 +433,16 @@ def test060_generate_property_unittest():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    int output = testvar.mock_property();\n'
-                assert code_txt[4] == '    EXPECT_EQ(42, output);\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    int output = testvar.mock_property();\n'
+                assert code_txt[7] == '    EXPECT_EQ(42, output);\n'
+                assert code_txt[8] == '}\n'
 
 def test061_generate_property_unittest_text():
     """!
@@ -466,13 +469,16 @@ def test061_generate_property_unittest_text():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::string output = testvar.mock_property();\n'
-                assert code_txt[4] == '    EXPECT_STREQ("42", output.c_str());\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::string output = testvar.mock_property();\n'
+                assert code_txt[7] == '    EXPECT_STREQ("42", output.c_str());\n'
+                assert code_txt[8] == '}\n'
 
 def test062_generate_property_unittest_list_int():
     """!
@@ -499,14 +505,17 @@ def test062_generate_property_unittest_list_int():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 7
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::list<int> output = testvar.mock_property();\n'
-                assert code_txt[4] == '    EXPECT_EQ(42, output.pop_front());\n'
-                assert code_txt[5] == '    EXPECT_EQ(24, output.pop_front());\n'
-                assert code_txt[6] == '}\n'
+                assert len(code_txt) == 10
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::list<int> output = testvar.mock_property();\n'
+                assert code_txt[7] == '    EXPECT_EQ(42, output.pop_front());\n'
+                assert code_txt[8] == '    EXPECT_EQ(24, output.pop_front());\n'
+                assert code_txt[9] == '}\n'
 
 def test063_generate_property_unittest_list_text():
     """!
@@ -533,15 +542,18 @@ def test063_generate_property_unittest_list_text():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 8
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::list<std::string> output = testvar.mock_property();\n'
-                assert code_txt[4] == '    EXPECT_STREQ("foo", output.pop_front().c_str());\n'
-                assert code_txt[5] == '    EXPECT_STREQ("goo", output.pop_front().c_str());\n'
-                assert code_txt[6] == '    EXPECT_STREQ("moo", output.pop_front().c_str());\n'
-                assert code_txt[7] == '}\n'
+                assert len(code_txt) == 11
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::list<std::string> output = testvar.mock_property();\n'
+                assert code_txt[7] == '    EXPECT_STREQ("foo", output.pop_front().c_str());\n'
+                assert code_txt[8] == '    EXPECT_STREQ("goo", output.pop_front().c_str());\n'
+                assert code_txt[9] == '    EXPECT_STREQ("moo", output.pop_front().c_str());\n'
+                assert code_txt[10] == '}\n'
 
 def test064_generate_property_unittest_with_text_params():
     """!
@@ -569,13 +581,16 @@ def test064_generate_property_unittest_with_text_params():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    int output = testvar.mock_property("yes");\n'
-                assert code_txt[4] == '    EXPECT_EQ(42, output);\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    int output = testvar.mock_property("yes");\n'
+                assert code_txt[7] == '    EXPECT_EQ(42, output);\n'
+                assert code_txt[8] == '}\n'
 
 def test065_generate_property_unittest_with_nontext_params():
     """!
@@ -603,13 +618,16 @@ def test065_generate_property_unittest_with_nontext_params():
                 lang_is_text.assert_called_once_with("testData")
                 get_prop_data.assert_called_once_with("english", "testData")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    int output = testvar.mock_property(1);\n'
-                assert code_txt[4] == '    EXPECT_EQ(42, output);\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == ' * @brief Test case ParserStringListInterfaceEnglish, test fetchmock_property\n'
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, fetchmock_property)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    int output = testvar.mock_property(1);\n'
+                assert code_txt[7] == '    EXPECT_EQ(42, output);\n'
+                assert code_txt[8] == '}\n'
 
 def test070_generate_translate_unittest():
     """!
@@ -637,13 +655,17 @@ def test070_generate_translate_unittest():
                 get_trans_data.assert_called_once_with("mock_trans", "en")
                 lang_iso.assert_called_once_with("english")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, printmock_trans)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::string output = testvar.mock_trans();\n'
-                assert code_txt[4] == '    EXPECT_STREQ("this is a test", output.c_str());\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == " * @brief Test case ParserStringListInterfaceEnglish, " \
+                                      "test mock_trans\n"
+                assert code_txt[2] == ' */\n'
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, mock_trans)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::string output = testvar.mock_trans();\n'
+                assert code_txt[7] == '    EXPECT_STREQ("this is a test", output.c_str());\n'
+                assert code_txt[8] == '}\n'
 
 def test071_generate_translate_unittest_nontext_param():
     """!
@@ -672,13 +694,18 @@ def test071_generate_translate_unittest_nontext_param():
                 get_trans_data.assert_called_once_with("mock_trans", "en")
                 lang_iso.assert_called_once_with("english")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, printmock_trans)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::string output = testvar.mock_trans(12);\n'
-                assert code_txt[4] == '    EXPECT_STREQ("this is a 12 test", output.c_str());\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == " * @brief Test case ParserStringListInterfaceEnglish, " \
+                                      "test mock_trans\n"
+                assert code_txt[2] == ' */\n'
+
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, mock_trans)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::string output = testvar.mock_trans(12);\n'
+                assert code_txt[7] == '    EXPECT_STREQ("this is a 12 test", output.c_str());\n'
+                assert code_txt[8] == '}\n'
 
 def test072_generate_translate_unittest_text_param():
     """!
@@ -707,13 +734,18 @@ def test072_generate_translate_unittest_text_param():
                 get_trans_data.assert_called_once_with("mock_trans", "en")
                 lang_iso.assert_called_once_with("english")
 
-                assert len(code_txt) == 6
-                assert code_txt[0] == 'TEST(ParserStringListInterfaceEnglish, printmock_trans)\n'
-                assert code_txt[1] == '{\n'
-                assert code_txt[2] == '    ParserStringListInterfaceEnglish testvar;\n'
-                assert code_txt[3] == '    std::string output = testvar.mock_trans("foo");\n'
-                assert code_txt[4] == '    EXPECT_STREQ("this is a foo test", output.c_str());\n'
-                assert code_txt[5] == '}\n'
+                assert len(code_txt) == 9
+                assert code_txt[0] == '/**\n'
+                assert code_txt[1] == " * @brief Test case ParserStringListInterfaceEnglish, " \
+                                      "test mock_trans\n"
+                assert code_txt[2] == ' */\n'
+
+                assert code_txt[3] == 'TEST(ParserStringListInterfaceEnglish, mock_trans)\n'
+                assert code_txt[4] == '{\n'
+                assert code_txt[5] == '    ParserStringListInterfaceEnglish testvar;\n'
+                assert code_txt[6] == '    std::string output = testvar.mock_trans("foo");\n'
+                assert code_txt[7] == '    EXPECT_STREQ("this is a foo test", output.c_str());\n'
+                assert code_txt[8] == '}\n'
 
 def test081_write_mock_inc_file():
     """!

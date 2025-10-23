@@ -26,6 +26,12 @@ Utilities to get the creation and last modification years of a file
 
 __version__ = '0.8.3'
 
-__all__ = ["file_gen_base"]
+__all__ = ["file_gen_base", "pytest_helper", "string_class_tools",
+           "gen_name", "gen_lang_factory", "class_file_gen"]
 
 from . import file_gen_base
+from . import pytest_helper
+from . import string_class_tools
+from . import gen_name
+from . import gen_lang_factory
+from . import class_file_gen

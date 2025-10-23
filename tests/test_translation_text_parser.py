@@ -75,6 +75,32 @@ class Test01TranslationTextParser:
         assert out_list[4][0] == TransTxtParser.parsed_type_text
         assert out_list[4][1] == " string"
 
+        out_list = TransTxtParser.parse_text_block("This is a {test} string")
+        assert len(out_list) == 5
+        assert out_list[0][0] == TransTxtParser.parsed_type_text
+        assert out_list[0][1] == "This is a "
+        assert out_list[1][0] == TransTxtParser.parsed_type_special
+        assert out_list[1][1] == '{'
+        assert out_list[2][0] == TransTxtParser.parsed_type_text
+        assert out_list[2][1] == "test"
+        assert out_list[3][0] == TransTxtParser.parsed_type_special
+        assert out_list[3][1] == '}'
+        assert out_list[4][0] == TransTxtParser.parsed_type_text
+        assert out_list[4][1] == " string"
+
+        out_list = TransTxtParser.parse_text_block("This is a \\test} string")
+        assert len(out_list) == 5
+        assert out_list[0][0] == TransTxtParser.parsed_type_text
+        assert out_list[0][1] == "This is a "
+        assert out_list[1][0] == TransTxtParser.parsed_type_special
+        assert out_list[1][1] == '\\'
+        assert out_list[2][0] == TransTxtParser.parsed_type_text
+        assert out_list[2][1] == "test"
+        assert out_list[3][0] == TransTxtParser.parsed_type_special
+        assert out_list[3][1] == '}'
+        assert out_list[4][0] == TransTxtParser.parsed_type_text
+        assert out_list[4][1] == " string"
+
     def test05_parse_text_block_special_end(self):
         """!
         @brief Test parse_text_block(), end on special character
@@ -89,6 +115,28 @@ class Test01TranslationTextParser:
         assert out_list[2][1] == "test"
         assert out_list[3][0] == TransTxtParser.parsed_type_special
         assert out_list[3][1] == '"'
+
+        out_list = TransTxtParser.parse_text_block("This is a {test}")
+        assert len(out_list) == 4
+        assert out_list[0][0] == TransTxtParser.parsed_type_text
+        assert out_list[0][1] == "This is a "
+        assert out_list[1][0] == TransTxtParser.parsed_type_special
+        assert out_list[1][1] == '{'
+        assert out_list[2][0] == TransTxtParser.parsed_type_text
+        assert out_list[2][1] == "test"
+        assert out_list[3][0] == TransTxtParser.parsed_type_special
+        assert out_list[3][1] == '}'
+
+        out_list = TransTxtParser.parse_text_block("This is a \\test}")
+        assert len(out_list) == 4
+        assert out_list[0][0] == TransTxtParser.parsed_type_text
+        assert out_list[0][1] == "This is a "
+        assert out_list[1][0] == TransTxtParser.parsed_type_special
+        assert out_list[1][1] == '\\'
+        assert out_list[2][0] == TransTxtParser.parsed_type_text
+        assert out_list[2][1] == "test"
+        assert out_list[3][0] == TransTxtParser.parsed_type_special
+        assert out_list[3][1] == '}'
 
     def test06_parse_text_block_special_start(self):
         """!
@@ -105,6 +153,28 @@ class Test01TranslationTextParser:
         assert out_list[3][0] == TransTxtParser.parsed_type_text
         assert out_list[3][1] == " string."
 
+        out_list = TransTxtParser.parse_text_block("{test} string.")
+        assert len(out_list) == 4
+        assert out_list[0][0] == TransTxtParser.parsed_type_special
+        assert out_list[0][1] == '{'
+        assert out_list[1][0] == TransTxtParser.parsed_type_text
+        assert out_list[1][1] == "test"
+        assert out_list[2][0] == TransTxtParser.parsed_type_special
+        assert out_list[2][1] == '}'
+        assert out_list[3][0] == TransTxtParser.parsed_type_text
+        assert out_list[3][1] == " string."
+
+        out_list = TransTxtParser.parse_text_block("\\test} string.")
+        assert len(out_list) == 4
+        assert out_list[0][0] == TransTxtParser.parsed_type_special
+        assert out_list[0][1] == '\\'
+        assert out_list[1][0] == TransTxtParser.parsed_type_text
+        assert out_list[1][1] == "test"
+        assert out_list[2][0] == TransTxtParser.parsed_type_special
+        assert out_list[2][1] == '}'
+        assert out_list[3][0] == TransTxtParser.parsed_type_text
+        assert out_list[3][1] == " string."
+
     def test07_parse_text_block_special_block(self):
         """!
         @brief Test parse_text_block(), start and end on special character
@@ -113,6 +183,24 @@ class Test01TranslationTextParser:
         assert len(out_list) == 3
         assert out_list[0][0] == TransTxtParser.parsed_type_special
         assert out_list[0][1] == '"'
+        assert out_list[1][0] == TransTxtParser.parsed_type_text
+        assert out_list[1][1] == "test string"
+        assert out_list[2][0] == TransTxtParser.parsed_type_special
+        assert out_list[2][1] == '"'
+
+        out_list = TransTxtParser.parse_text_block("{test string}")
+        assert len(out_list) == 3
+        assert out_list[0][0] == TransTxtParser.parsed_type_special
+        assert out_list[0][1] == '{'
+        assert out_list[1][0] == TransTxtParser.parsed_type_text
+        assert out_list[1][1] == "test string"
+        assert out_list[2][0] == TransTxtParser.parsed_type_special
+        assert out_list[2][1] == '}'
+
+        out_list = TransTxtParser.parse_text_block("\\test string\"")
+        assert len(out_list) == 3
+        assert out_list[0][0] == TransTxtParser.parsed_type_special
+        assert out_list[0][1] == '\\'
         assert out_list[1][0] == TransTxtParser.parsed_type_text
         assert out_list[1][1] == "test string"
         assert out_list[2][0] == TransTxtParser.parsed_type_special
@@ -211,6 +299,20 @@ class Test01TranslationTextParser:
         out_str = TransTxtParser.assemble_parsed_str_data(param_list)
         assert out_str == "Simple text with '@paramName@'"
 
+        param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
+                     (TransTxtParser.parsed_type_special, "{"),
+                     (TransTxtParser.parsed_type_param, "paramName"),
+                     (TransTxtParser.parsed_type_special, "}")]
+        out_str = TransTxtParser.assemble_parsed_str_data(param_list)
+        assert out_str == "Simple text with {@paramName@}"
+
+        param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
+                     (TransTxtParser.parsed_type_special, "\\"),
+                     (TransTxtParser.parsed_type_param, "paramName"),
+                     (TransTxtParser.parsed_type_special, "}")]
+        out_str = TransTxtParser.assemble_parsed_str_data(param_list)
+        assert out_str == "Simple text with \\@paramName@}"
+
     def test14_assemble_parsed_str_data_quotes_multiple(self):
         """!
         @brief Test assemble_parsed_str_data(), Multiple, one param, quotes
@@ -224,6 +326,15 @@ class Test01TranslationTextParser:
         out_str = TransTxtParser.assemble_parsed_str_data(param_list)
         assert out_str == "Multiple text with '@paramName1@' and @paramName2@"
 
+        param_list = [(TransTxtParser.parsed_type_text, "Multiple text with "),
+                     (TransTxtParser.parsed_type_special, "{"),
+                     (TransTxtParser.parsed_type_param, "paramName1"),
+                     (TransTxtParser.parsed_type_special, "}"),
+                     (TransTxtParser.parsed_type_text, " and "),
+                     (TransTxtParser.parsed_type_param, "paramName2")]
+        out_str = TransTxtParser.assemble_parsed_str_data(param_list)
+        assert out_str == "Multiple text with {@paramName1@} and @paramName2@"
+
     def test15_assemble_parsed_str_data_failure(self):
         """!
         @brief Test assemble_parsed_str_data(), Multiple, one param, quotes
@@ -236,69 +347,6 @@ class Test01TranslationTextParser:
         with contextlib.redirect_stdout(output):
             with pytest.raises(TypeError):
                 TransTxtParser.assemble_parsed_str_data(param_list)
-                assert output == "Unknown string description tuple type: Unknown"
-
-    def test16_assemble_stream(self):
-        """!
-        @brief Test assemble_parsed_str_data(), simple, one param, no quotes
-        """
-        param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
-                     (TransTxtParser.parsed_type_param, "paramName")]
-        out_str = TransTxtParser.assemble_stream(param_list)
-        assert out_str == ' << "Simple text with " << paramName'
-
-    def test17_assemble_stream_quotes(self):
-        """!
-        @brief Test assemble_parsed_str_data(), simple, one param, quotes
-        """
-        param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
-                     (TransTxtParser.parsed_type_special, "'"),
-                     (TransTxtParser.parsed_type_param, "paramName"),
-                     (TransTxtParser.parsed_type_special, "'")]
-        out_str = TransTxtParser.assemble_stream(param_list)
-        assert out_str == ' << "Simple text with \\\'" << paramName << "\\\'"'
-
-    def test18_assemble_stream_quotes_multiple(self):
-        """!
-        @brief Test assemble_parsed_str_data(), simple, one param, quotes
-        """
-        param_list = [(TransTxtParser.parsed_type_text, "Multiple text with "),
-                     (TransTxtParser.parsed_type_special, "'"),
-                     (TransTxtParser.parsed_type_param, "param_name1"),
-                     (TransTxtParser.parsed_type_special, "'"),
-                     (TransTxtParser.parsed_type_text, " and "),
-                     (TransTxtParser.parsed_type_param, "param_name2")]
-        out_str = TransTxtParser.assemble_stream(param_list)
-        expstr = ' << "Multiple text with \\\''
-        expstr += '" << param_name1 << "\\\' and " << param_name2'
-        assert out_str == expstr
-
-    def test19_assemble_stream_quotes_multiple_stream_spec(self):
-        """!
-        @brief Test assemble_parsed_str_data(), simple, one param, quotes,
-               non-default stream operator
-        """
-        param_list = [(TransTxtParser.parsed_type_text, "Multiple text with "),
-                     (TransTxtParser.parsed_type_special, "'"),
-                     (TransTxtParser.parsed_type_param, "param_name1"),
-                     (TransTxtParser.parsed_type_special, "'"),
-                     (TransTxtParser.parsed_type_text, " and "),
-                     (TransTxtParser.parsed_type_param, "param_name2")]
-        out_str = TransTxtParser.assemble_stream(param_list, "+")
-        assert out_str == ' + "Multiple text with \\\'" + param_name1 + "\\\' and " + param_name2'
-
-    def test20_assemble_stream_fail(self):
-        """!
-        @brief Test assemble_parsed_str_data(), simple, one param, no quotes
-        """
-        param_list = [(TransTxtParser.parsed_type_text, "Simple text with "),
-                     (TransTxtParser.parsed_type_param, "paramName"),
-                     ('Unknown', "paramName")]
-
-        output = io.StringIO()
-        with contextlib.redirect_stdout(output):
-            with pytest.raises(TypeError):
-                TransTxtParser.assemble_stream(param_list)
                 assert output == "Unknown string description tuple type: Unknown"
 
     def test21_is_parsed_text_type(self):

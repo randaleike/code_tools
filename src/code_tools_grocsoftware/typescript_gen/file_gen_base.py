@@ -62,7 +62,7 @@ class GenerateTypeScriptFileHelper():
         ## C/CPP Doxygen comment generator for generating doxygen comment blocks
         self.doxy_comment_gen = TsDoxyCommentGenerator()
         ## C/CPP comment generator for single line and block comments
-        self.header_comment_gen = TsCommentGenerator(80)
+        self.comment_gen = TsCommentGenerator(80)
 
         ## Translation dictionary from generic data types to CPP specific data types
         self.type_xlation_dict = {'string':"string",
@@ -297,7 +297,8 @@ class GenerateTypeScriptFileHelper():
         @param name (string) - Function name
         @return string - Function close with comment
         """
-        return "} // end of function "+name+"\n"
+        comment = self.comment_gen.generate_single_line_comment("end of function "+name)
+        return "} "+comment+"\n"
 
     def generate_generic_file_header(self, eula:EulaText, owner:str=None,
                                      start_year:int=None, autotoolname:str=None)->list:
@@ -332,15 +333,15 @@ class GenerateTypeScriptFileHelper():
             copyright_eula_text.append("") # white space for readability
 
         # Generate comment header
-        for line in self.header_comment_gen.build_comment_block_header():
+        for line in self.comment_gen.build_comment_block_header():
             comment_text.append(line+"\n")
 
         # Wrap and output comment_text lines
         for line in copyright_eula_text:
-            comment_text.append(self.header_comment_gen.wrap_comment_line(line)+"\n")
+            comment_text.append(self.comment_gen.wrap_comment_line(line)+"\n")
 
         # Generate comment footer
-        for line in self.header_comment_gen.build_comment_block_footer():
+        for line in self.comment_gen.build_comment_block_footer():
             comment_text.append(line+"\n")
         return comment_text
 
@@ -364,7 +365,7 @@ class GenerateTypeScriptFileHelper():
                                               of the class to import
         @return list of strings - Import code block to output
         """
-        include_block = ["// Imports\n"]
+        include_block = [self.comment_gen.generate_single_line_comment("Imports")+"\n"]
         for class_name, module_name in include_names:
             include_block.append(self.gen_import(class_name, module_name))
         return include_block
@@ -383,7 +384,8 @@ class GenerateTypeScriptFileHelper():
         @param namespace_name {string} Name of the namespace
         @return list of strings - Code to output
         """
-        return ["} // end of namespace "+namespace_name+"\n"]
+        comment = self.comment_gen.generate_single_line_comment("end of namespace "+namespace_name)
+        return ["} "+comment+"\n"]
 
     def gen_class_open(self, class_name:str, class_desc:str = None, inheritence:str = None,
                       class_decoration:str = None, indent:int=0)->list:
@@ -430,7 +432,8 @@ class GenerateTypeScriptFileHelper():
 
         @return list of strings - Code to output
         """
-        return ["".rjust(indent, ' ')+"} // end of "+class_name+" class\n"]
+        comment = self.comment_gen.generate_single_line_comment("end of "+class_name+" class")
+        return ["".rjust(indent, ' ')+"} "+comment+"\n"]
 
     def gen_class_default_constructor(self, class_name:str, indent:int = 8, param_list:list=None,
                                       constructor_code:list=None,

@@ -43,7 +43,7 @@ class Test01CppFilehelper:
 
         assert helper.copyright_generator is not None
         assert helper.doxy_comment_gen is not None
-        assert helper.header_comment_gen is not None
+        assert helper.comment_gen is not None
         assert helper.level_tab_size == 4
 
         assert len(list(helper.type_xlation_dict.keys())) == 6
@@ -293,13 +293,13 @@ class Test01CppFilehelper:
 
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "myint", 0)
         return_text = helper.gen_function_ret_type(gen_ret_dict)
-        assert return_text == "int "
+        assert return_text == "int"
 
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer",
                                                                "myint",
                                                                ParamRetDict.type_mod_list)
         return_text = helper.gen_function_ret_type(gen_ret_dict)
-        assert return_text == "std::list<int> "
+        assert return_text == "std::list<int>"
 
     def test17_gen_return_type(self):
         """!
@@ -777,59 +777,55 @@ class Test01CppFilehelper:
         helper = GenerateCppFileHelper()
 
         test_text = helper.gen_class_default_constructor_destructor("MyTestClassName")
-        assert len(test_text) == 46
+        assert len(test_text) == 42
         assert test_text[0] == "        /**\n"
         assert test_text[1] == "         * @brief Construct a new MyTestClassName object\n"
-        assert test_text[2] == "         * \n"
-        assert test_text[3] == "         */\n"
-        assert test_text[4] == "        MyTestClassName() = default;\n"
-        assert test_text[5] == "\n"
-        assert test_text[6] == "        /**\n"
-        assert test_text[7] == "         * @brief Copy constructor for a new MyTestClassName " \
+        assert test_text[2] == "         */\n"
+        assert test_text[3] == "        MyTestClassName() = default;\n"
+        assert test_text[4] == "\n"
+        assert test_text[5] == "        /**\n"
+        assert test_text[6] == "         * @brief Copy constructor for a new MyTestClassName " \
                                "object\n"
-        assert test_text[8] == "         * \n"
-        assert test_text[9] == "         * @param other Reference to object to copy\n"
-        assert test_text[10] == "         * \n"
-        assert test_text[11] == "         */\n"
-        assert test_text[12] == "        MyTestClassName(const MyTestClassName& other) = default;\n"
-        assert test_text[13] == "\n"
-        assert test_text[14] == "        /**\n"
-        assert test_text[15] == "         * @brief Move constructor for a new MyTestClassName " \
+        assert test_text[7] == "         * \n"
+        assert test_text[8] == "         * @param other Reference to object to copy\n"
+        assert test_text[9] == "         */\n"
+        assert test_text[10] == "        MyTestClassName(const MyTestClassName& other) = default;\n"
+        assert test_text[11] == "\n"
+        assert test_text[12] == "        /**\n"
+        assert test_text[13] == "         * @brief Move constructor for a new MyTestClassName " \
                                 "object\n"
-        assert test_text[16] == "         * \n"
-        assert test_text[17] == "         * @param other Reference to object to move\n"
-        assert test_text[18] == "         * \n"
-        assert test_text[19] == "         */\n"
-        assert test_text[20] == "        MyTestClassName(MyTestClassName&& other) = default;\n"
-        assert test_text[21] == "\n"
-        assert test_text[22] == "        /**\n"
-        assert test_text[23] == "         * @brief Equate constructor for a new MyTestClassName " \
+        assert test_text[14] == "         * \n"
+        assert test_text[15] == "         * @param other Reference to object to move\n"
+        assert test_text[16] == "         */\n"
+        assert test_text[17] == "        MyTestClassName(MyTestClassName&& other) = default;\n"
+        assert test_text[18] == "\n"
+        assert test_text[19] == "        /**\n"
+        assert test_text[20] == "         * @brief Equate constructor for a new MyTestClassName " \
                                 "object\n"
-        assert test_text[24] == "         * \n"
-        assert test_text[25] == "         * @param other Reference to object to copy\n"
-        assert test_text[26] == "         * \n"
-        assert test_text[27] == "         * @return MyTestClassName& - *this\n"
-        assert test_text[28] == "         */\n"
-        assert test_text[29] == "        MyTestClassName& operator=(const MyTestClassName& other)" \
+        assert test_text[21] == "         * \n"
+        assert test_text[22] == "         * @param other Reference to object to copy\n"
+        assert test_text[23] == "         * \n"
+        assert test_text[24] == "         * @return MyTestClassName& - *this\n"
+        assert test_text[25] == "         */\n"
+        assert test_text[26] == "        MyTestClassName& operator=(const MyTestClassName& other)" \
                                 " = default;\n"
-        assert test_text[30] == "\n"
-        assert test_text[31] == "        /**\n"
-        assert test_text[32] == "         * @brief Equate move constructor for a new " \
+        assert test_text[27] == "\n"
+        assert test_text[28] == "        /**\n"
+        assert test_text[29] == "         * @brief Equate move constructor for a new " \
                                 "MyTestClassName object\n"
-        assert test_text[33] == "         * \n"
-        assert test_text[34] == "         * @param other Reference to object to move\n"
-        assert test_text[35] == "         * \n"
-        assert test_text[36] == "         * @return MyTestClassName& - *this\n"
-        assert test_text[37] == "         */\n"
-        assert test_text[38] == "        MyTestClassName& operator=(MyTestClassName&& other)" \
+        assert test_text[30] == "         * \n"
+        assert test_text[31] == "         * @param other Reference to object to move\n"
+        assert test_text[32] == "         * \n"
+        assert test_text[33] == "         * @return MyTestClassName& - *this\n"
+        assert test_text[34] == "         */\n"
+        assert test_text[35] == "        MyTestClassName& operator=(MyTestClassName&& other)" \
                                 " = default;\n"
-        assert test_text[39] == "\n"
-        assert test_text[40] == "        /**\n"
-        assert test_text[41] == "         * @brief Destructor for MyTestClassName object\n"
-        assert test_text[42] == "         * \n"
-        assert test_text[43] == "         */\n"
-        assert test_text[44] == "        ~MyTestClassName() = default;\n"
-        assert test_text[45] == "\n"
+        assert test_text[36] == "\n"
+        assert test_text[37] == "        /**\n"
+        assert test_text[38] == "         * @brief Destructor for MyTestClassName object\n"
+        assert test_text[39] == "         */\n"
+        assert test_text[40] == "        ~MyTestClassName() = default;\n"
+        assert test_text[41] == "\n"
 
     def test39_gen_class_default_con_destrutor_no_doxy(self):
         """!

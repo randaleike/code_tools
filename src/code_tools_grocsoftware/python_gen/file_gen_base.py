@@ -29,10 +29,11 @@ from datetime import datetime
 
 from code_tools_grocsoftware.base.copyright_generator import CopyrightGenerator
 from code_tools_grocsoftware.base.eula import EulaText
+from code_tools_grocsoftware.base.translate_text_parser import TransTxtParser
+from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 from code_tools_grocsoftware.base.comment_gen_tools import PyCommentGenerator
 from code_tools_grocsoftware.base.doxygen_gen_tools import PyDoxyCommentGenerator
-from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 #============================================================================
 #============================================================================
@@ -59,10 +60,10 @@ class GeneratePythonFileHelper():
         ## Standard indentation for code blocks
         self.level_tab_size = 4
 
-        ## C/CPP Doxygen comment generator for generating doxygen comment blocks
+        ## Python Doxygen comment generator for generating doxygen comment blocks
         self.doxy_comment_gen = PyDoxyCommentGenerator()
-        ## C/CPP comment generator for single line and block comments
-        self.header_comment_gen = PyCommentGenerator(80, use_single_line=True)
+        ## Python comment generator for single line and block comments
+        self.comment_gen = PyCommentGenerator(80, use_single_line=True)
 
         ## Translation dictionary from generic data types to CPP specific data types
         self.type_xlation_dict = {'string':"str",
@@ -144,6 +145,38 @@ class GeneratePythonFileHelper():
 
         return_text += ":"
         return return_text
+
+    def declare_retvar_statment(self, ret_dict:dict, varname:str,
+                                doxy_comment_indent:int = -1)->str:
+        """!
+        @brief Declare a class/interface variable
+        @param ret_dict {dict} ParamRetDict return dictionary describing the
+                               return variable
+        @param varname {string} Name of the return variable
+        @param doxy_comment_indent {int} Column to begin the doxygen comment
+        @return string Variable declatation code
+        """
+        # Declare the variable
+        type_name = ParamRetDict.get_return_type(ret_dict)
+        type_mod = ParamRetDict.get_return_type_mod(ret_dict)
+        islist = ParamRetDict.is_return_list(ret_dict)
+
+        var_type_decl = self.declare_type(type_name, type_mod)
+        var_decl = varname+":"+var_type_decl
+        if islist:
+            var_decl += " = []"
+
+        # Test for doxycomment skip
+        if doxy_comment_indent != -1:
+            if doxy_comment_indent > len(var_decl):
+                var_decl = var_decl.ljust(doxy_comment_indent, ' ')
+            else:
+                var_decl+= " "
+            vardesc = ParamRetDict.get_param_desc(ret_dict)
+            var_decl += self.doxy_comment_gen.gen_doxy_var_doc_str(vardesc)
+
+        # Return the final data
+        return var_decl+"\n"
 
     def gen_function_params(self, param_dict_list:list)->str:
         """!
@@ -319,15 +352,15 @@ class GeneratePythonFileHelper():
             copyright_eula_text.append("") # white space for readability
 
         # Generate comment header
-        for line in self.header_comment_gen.build_comment_block_header():
+        for line in self.comment_gen.build_comment_block_header():
             comment_text.append(line+"\n")
 
         # Wrap and output comment_text lines
         for line in copyright_eula_text:
-            comment_text.append(self.header_comment_gen.wrap_comment_line(line)+"\n")
+            comment_text.append(self.comment_gen.wrap_comment_line(line)+"\n")
 
         # Generate comment footer
-        for line in self.header_comment_gen.build_comment_block_footer():
+        for line in self.comment_gen.build_comment_block_footer():
             comment_text.append(line+"\n")
         return comment_text
 
@@ -351,7 +384,7 @@ class GeneratePythonFileHelper():
                                               of the class to import
         @return list of strings - Import code block to output
         """
-        include_block = ["// Imports\n"]
+        include_block = [self.comment_gen.generate_single_line_comment("Imports")+"\n"]
         for class_name, module_name in include_names:
             include_block.append(self.gen_import(class_name, module_name))
         return include_block
@@ -535,3 +568,43 @@ class GeneratePythonFileHelper():
         else:
             retstr = "return "+ret_value
         return retstr
+
+    def _assemble_stream(self, stream_data:list)->str:
+        """!
+        @brief Assemble the stream data into a single string
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
+        """
+        return_text = ""
+
+        for desc_type, desc_data in stream_data:
+            if TransTxtParser.parsed_type_text == desc_type:
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_param == desc_type:
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_special == desc_type:
+                if desc_data == '"':
+                    return_text += "\\\""
+                elif desc_data == '\\':
+                    return_text += "\\\\"
+                elif desc_data == '{':
+                    return_text += "{{"
+                elif desc_data == '}':
+                    return_text += "}}"
+                else:
+                    return_text += desc_data
+            else:
+                raise TypeError("Unknown string description tuple type: "+desc_type)
+
+        return return_text
+
+    def gen_stream_code(self, stream_data:list)->str:
+        """!
+        @brief Generate the string output code
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
+        """
+        stream_str = "return f\""
+        stream_str += self._assemble_stream(stream_data)
+        stream_str += "\""
+        return stream_str

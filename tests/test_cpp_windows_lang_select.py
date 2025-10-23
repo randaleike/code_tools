@@ -220,19 +220,18 @@ class TestClass01WindowsLangSelect:
         doxy_body = doxy_gen.gen_doxy_method_comment(doxy_desc, [])
 
         str_list = test_obj._gen_unittest_test("Foo", 11, "en", "get_iso_code")
-        assert len(str_list) == 10
+        assert len(str_list) == 9
         assert str_list[0] == doxy_body[0]
         assert str_list[1] == doxy_body[1]
         assert str_list[2] == doxy_body[2]
-        assert str_list[3] == doxy_body[3]
 
-        assert str_list[4] == "TEST(WindowsSelectFunction, Foo)\n"
-        assert str_list[5] == "{\n"
-        assert str_list[6] == "    // Generate the test language string object\n"
-        assert str_list[7] == "    "+test_obj.base_intf_ret_ptr_type+" test_var = " \
+        assert str_list[3] == "TEST(WindowsSelectFunction, Foo)\n"
+        assert str_list[4] == "{\n"
+        assert str_list[5] == "    // Generate the test language string object\n"
+        assert str_list[6] == "    "+test_obj.base_intf_ret_ptr_type+" test_var = " \
                               +test_obj.select_function_name+"(11);\n"
-        assert str_list[8] == "    EXPECT_STREQ(\"en\", test_var->get_iso_code().c_str());\n"
-        assert str_list[9] == "}\n"
+        assert str_list[7] == "    EXPECT_STREQ(\"en\", test_var->get_iso_code().c_str());\n"
+        assert str_list[8] == "}\n"
 
     def test010_gen_extern_definition(self):
         """!
@@ -253,7 +252,7 @@ class TestClass01WindowsLangSelect:
         text_list = test_obj.gen_unit_test("get_iso_code")
 
         # Test starting block
-        assert len(text_list) == 423
+        assert len(text_list) == 385
         assert text_list[0] == "#if "+test_obj.def_os_str+"\n"
         assert text_list[1] == "\n"
         assert text_list[2] == "#include <windows.h>\n"
@@ -326,8 +325,8 @@ class TestClass01WindowsLangSelect:
         text_index += len(expected_test_text)
 
         # Match end
-        assert text_list[422] == "#endif // "+test_obj.def_os_str+"\n"
-        assert text_index == 422
+        assert text_index == 384
+        assert text_list[384] == "#endif // "+test_obj.def_os_str+"\n"
 
     def test012_gen_unit_test_function_call(self):
         """!

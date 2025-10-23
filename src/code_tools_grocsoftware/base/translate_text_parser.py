@@ -73,7 +73,7 @@ class TransTxtParser():
         @param text_block {string} String to convert
         @return list of dictionaries - List of dictionary entries descibing the parsed string
         """
-        match_list = re.finditer(r'\\|\"', text_block)
+        match_list = re.finditer(r'\\|\"|\{|\}', text_block)
 
         string_list = []
         previous_end = 0
@@ -211,7 +211,12 @@ class TransTxtParser():
                 value, _ = value_xlate_dict[desc_data]
                 return_text += value
             elif TransTxtParser.parsed_type_special == desc_type:
-                return_text += "\\"+desc_data
+                if desc_data == '{':
+                    return_text += "{"+desc_data
+                elif desc_data == '}':
+                    return_text += desc_data+"}"
+                else:
+                    return_text += "\\"+desc_data
             else:
                 raise TypeError("Unknown string description tuple type: "+desc_type)
         return return_text

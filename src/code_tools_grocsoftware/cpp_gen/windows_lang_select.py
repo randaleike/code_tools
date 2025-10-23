@@ -142,7 +142,8 @@ class WindowsLangSelectFunctionGenerator(BaseCppStringClassGenerator):
 
         # Complete the function
         function_body.append(self.gen_function_end())
-        function_body.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        function_body.append("#endif "+comment+"\n")
         return function_body
 
     def gen_return_function_call(self, indent:int = 4)->list:
@@ -192,7 +193,8 @@ class WindowsLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         expected_val = test_var+"->"+get_iso_method+"().c_str()"
         test_body.append("TEST("+test_block_name+", "+test_name+")\n")
         test_body.append("{\n")
-        test_body.append(body_indent+"// Generate the test language string object\n")
+        comment = self.comment_gen.generate_single_line_comment('Generate the test language string object')
+        test_body.append(body_indent+comment+"\n")
         nxtline = test_var_decl+" = "+self.select_function_name+"("+str(langid)+");\n"
         test_body.append(body_indent+nxtline)
         test_body.append(body_indent+"EXPECT_STREQ(\""+expected_iso+"\", "+expected_val+");\n")
@@ -280,7 +282,8 @@ class WindowsLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         unittest_text.extend(unknown_lang_body)
 
         # Generate block end code
-        unittest_text.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        unittest_text.append("#endif "+comment+"\n")
         return unittest_text
 
     def gen_unittest_function_call(self, check_var_name:str, indent:int = 4)->list:
@@ -320,7 +323,8 @@ class WindowsLangSelectFunctionGenerator(BaseCppStringClassGenerator):
         inc_block.append("#if "+self.def_os_str+"\n")
         inc_block.append(self.gen_include("<windows.h>"))
         inc_block.append(self.gen_extern_definition())
-        inc_block.append("#endif // "+self.def_os_str+"\n")
+        comment = self.comment_gen.generate_single_line_comment(self.def_os_str)
+        inc_block.append("#endif "+comment+"\n")
         return inc_block
 
     def get_unittest_file_name(self)->str:

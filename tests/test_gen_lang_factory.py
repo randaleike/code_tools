@@ -41,31 +41,32 @@ class MockLanguageDescriptionList(LanguageDescriptionList):
         """
         return ["english", "french"]
 
-    def get_language_data(self, lang_name:str)->tuple:
+    def get_language_data(self, language_name:str)->tuple:
         """!
         @brief Get language data for a given language name
-        @param lang_name str - Language name
+        @param language_name {str} Language name
         @return tuple - Language iso code, region data list
         """
-        if "english" == lang_name:
+        if "english" == language_name:
             code = "en"
             regions = ["US", "UK"]
-        elif "french" == lang_name:
+        elif "french" == language_name:
             code = "fr"
             regions = ["FR", "CA"]
         else:
             code = "unknown"
+            regions = []
         return code, regions
 
-    def get_iso_code_data(self, lang_name:str)->str:
+    def get_iso_code_data(self, language_name:str)->str:
         """!
         @brief Get iso code for a given language name
-        @param lang_name str - Language name
+        @param language_name str - Language name
         @return str - Language iso code
         """
-        if "english" == lang_name:
+        if "english" == language_name:
             return "en"
-        if "french" == lang_name:
+        if "french" == language_name:
             return "fr"
         return "unknown"
 
@@ -193,7 +194,7 @@ def test006_gen_lang_factory_gen_return_function_call():
 
     testlist = lang_gen.gen_return_function_call()
     expectedlist = ["    # Get the local code\n",
-                    "    langid = locale.getdefaultlocale()\n\n",
+                    "    langid = locale.getdefaultlocale()\n",
                     "    return "+lang_gen.select_function_name+"(langid)\n"]
 
     assert len(testlist) == len(expectedlist)
@@ -202,44 +203,24 @@ def test006_gen_lang_factory_gen_return_function_call():
 
 # pylint: disable=protected-access
 
-def test007_gen_unittest_def():
-    """!
-    @brief Test LangSelectFunctionGenerator gen_unittest_def method
-    """
-    # Create a LangSelectFunctionGenerator object
-    lang_gen = LangSelectFunctionGenerator("LanguageSelect", LanguageDescriptionList())
-
-    testlist = lang_gen._gen_unittest_def("test_get_local_language_select",
-                                          "Test description")
-
-    expectedlist = ['def test_get_local_language_select():\n',
-                    '    """!\n',
-                    '      @brief Test description\n',
-                    '      \n',
-                    '    """\n']
-
-    assert len(testlist) == len(expectedlist)
-    for index, cmpstr in enumerate(testlist):
-        assert cmpstr == expectedlist[index]
-
 def test008_gen_unittest_test():
     """!
     @brief Test LangSelectFunctionGenerator _gen_unittest_test method
     """
     # Create a LangSelectFunctionGenerator object
     lang_gen = LangSelectFunctionGenerator("LanguageSelect", LanguageDescriptionList())
-    testlist = lang_gen._gen_unittest_test("test_get_local_language_select_en_us",
+    testlist = lang_gen._gen_unittest_test("dummy_en_us",
                                            "en_US.UTF-8",
                                            'en',
                                            'get_iso_code',
                                            "LanguageSelectEnglish")
-    expectedlist = ['def test_get_local_language_select_en_us():\n',
+    expectedlist = ['def test_dummy_en_us_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select en_US.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case dummy_en_us, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("en_US.UTF-8")\n',
+                    "    test_var = get_local_language_select('en_US.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectEnglish)\n',
                     '    assert "en" == test_var.get_iso_code()\n'
                     ]
@@ -255,7 +236,7 @@ def test009_gen_import_definition():
     # Create a LangSelectFunctionGenerator object
     lang_gen = LangSelectFunctionGenerator("LanguageSelect", LanguageDescriptionList())
 
-    testlist = lang_gen.gen_import_definition("code_tools_grocsoftware.languages.language_select",)
+    testlist = lang_gen.gen_import_definition("code_tools_grocsoftware.languages.language_select")
 
     expectedstr = "from code_tools_grocsoftware.languages.language_select import get_local_language_select\n"
     assert testlist == expectedstr
@@ -273,75 +254,76 @@ def test010_gen_unit_test():
                     "from languages.language_select_french import LanguageSelectFrench\n",
                     "from languages.language_select import get_local_language_select\n",
                     '\n',
-                    'def test_english_US_selection():\n',
+                    'def test_en_us_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select en_US.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case en_us, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("en_US.UTF-8")\n',
+                    "    test_var = get_local_language_select('en_US.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectEnglish)\n',
                     '    assert "en" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_english_UK_selection():\n',
+                    'def test_en_uk_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select en_UK.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case en_uk, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("en_UK.UTF-8")\n',
+                    "    test_var = get_local_language_select('en_UK.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectEnglish)\n',
                     '    assert "en" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_english_unknown_region_selection():\n',
+                    'def test_english_unknown_region_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select en_XX.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case english_unknown_region, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("en_XX.UTF-8")\n',
+                    "    test_var = get_local_language_select('en_XX.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectEnglish)\n',
                     '    assert "en" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_french_FR_selection():\n',
+                    'def test_fr_fr_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select fr_FR.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case fr_fr, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("fr_FR.UTF-8")\n',
+                    "    test_var = get_local_language_select('fr_FR.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectFrench)\n',
                     '    assert "fr" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_french_CA_selection():\n',
+                    'def test_fr_ca_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select fr_CA.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case fr_ca, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("fr_CA.UTF-8")\n',
+                    "    test_var = get_local_language_select('fr_CA.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectFrench)\n',
                     '    assert "fr" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_french_unknown_region_selection():\n',
+                    'def test_french_unknown_region_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select fr_XX.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case french_unknown_region, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("fr_XX.UTF-8")\n',
+                    "    test_var = get_local_language_select('fr_XX.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectFrench)\n',
                     '    assert "fr" == test_var.get_iso_code()\n',
                     '\n',
-                    'def test_unknown_language_selection():\n',
+                    'def test_unknown_language_select():\n',
                     '    """!\n',
-                    '      @brief Test get_local_language_select xx_XX.UTF-8 selection case\n',
-                    '      \n',
+                    '      @brief Test case unknown_language, test select\n',
                     '    """\n',
                     '    # Generate the test language string object\n',
-                    '    test_var = get_local_language_select("xx_XX.UTF-8")\n',
+                    "    test_var = get_local_language_select('xx_XX.UTF-8')\n",
+                    '    \n',
                     '    assert isinstance(test_var, LanguageSelectEnglish)\n',
                     '    assert "en" == test_var.get_iso_code()\n',
+
                     ]
 
     assert len(testlist) == len(expectedlist)
@@ -374,3 +356,16 @@ def test012_get_unittest_file_name():
 
     teststr = lang_gen.get_unittest_file_name()
     assert teststr == "test_get_local_language_select.py"
+
+def test013_gen_import_entry():
+    """!
+    @brief Test LangSelectFunctionGenerator gen_import_entry method
+    """
+    # Create a LangSelectFunctionGenerator object
+    lang_gen = LangSelectFunctionGenerator("LanguageSelect", LanguageDescriptionList())
+
+    funcname, importpath = lang_gen.gen_import_entry("code_tools_grocsoftware")
+
+    expected = "code_tools_grocsoftware.language_select"
+    assert importpath == expected
+    assert funcname == "get_local_language_select"

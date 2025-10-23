@@ -26,8 +26,10 @@ for a language string generation library
 #==========================================================================
 
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
-from code_tools_grocsoftware.cpp_gen.file_gen_base import GenerateCppFileHelper
 from code_tools_grocsoftware.base.eula import EulaText
+
+from code_tools_grocsoftware.cpp_gen.file_gen_base import GenerateCppFileHelper
+from code_tools_grocsoftware.cpp_gen.gtest_helper import GTestHelper
 
 class BaseCppStringClassGenerator(GenerateCppFileHelper):
     """!
@@ -79,6 +81,9 @@ class BaseCppStringClassGenerator(GenerateCppFileHelper):
 
         ## Default method/function body indentation
         self.function_indent = 4
+
+        ## GTest helper class
+        self.gtestgen = GTestHelper()
 
     def _get_string_type(self)->str:
         """!
@@ -276,8 +281,7 @@ class BaseCppStringClassGenerator(GenerateCppFileHelper):
 
     def generate_property_unittest(self, method:str, ut_section:str,
                                    ret_dict:dict, expected:list,
-                                   param_data,
-                                   is_text:bool = False)->list:
+                                   param_data:list, is_text:bool = False)->list:
         """!
         @brief Generate the unit test for the input property method
         @param propertyMethod {string} Property function name
@@ -288,46 +292,42 @@ class BaseCppStringClassGenerator(GenerateCppFileHelper):
         @return list of strings - Test code to output
         """
         code_txt = []
-        body_indent = "".rjust(4, ' ')
 
-        # Translate the return type
-        code_txt.append("TEST("+ut_section+", fetch"+method+")\n")
-        code_txt.append("{\n")
-        vardecl = body_indent+ut_section+" testvar;\n"
-        code_txt.append(vardecl)
-
-        # Build the property function call
-        fetch_code = self.gen_function_ret_type(ret_dict)
-        fetch_code += "output = testvar."
-        fetch_code += method
-        fetch_code += "("
-        param_prefix = ""
-        for test_value in param_data:
-            fetch_code += param_prefix
-            fetch_code += test_value
-            param_prefix = ", "
-        fetch_code += ");\n"
-        code_txt.append(body_indent+fetch_code)
+        # Build testcase open and testvar
+        code_txt.extend(self.gtestgen.generate_test_case_open(ut_section,
+                                                              "fetch"+method))
+        code_txt.append(self.gtestgen.generate_class_testvar(ut_section,
+                                                             [],
+                                                             "testvar",
+                                                             self.level_tab_size))
+        code_txt.append(self.gtestgen.generate_testvar("testvar."+method,
+                                                       param_data,
+                                                       self.gen_function_ret_type(ret_dict),
+                                                       "output",
+                                                       self.level_tab_size))
 
         # Build the test assertion
         is_list = ParamRetDict.is_mod_list(ParamRetDict.get_return_type_mod(ret_dict))
-        assert_pop = ""
         if is_list:
-            assert_pop = ", output.pop_front()"
+            rhs = "output.pop_front()"
         else:
-            assert_pop = ", output"
+            rhs = "output"
 
         for item in expected:
             if is_text:
-                assert_start = "EXPECT_STREQ(\""+item+"\""
-                assert_end = ".c_str());\n"
+                rhs_post = ".c_str()"
+                lhs = "\""+item+"\""
             else:
-                assert_start = "EXPECT_EQ("+str(item)
-                assert_end = ");\n"
+                rhs_post = ""
+                lhs = str(item)
 
-            code_txt.append(body_indent+assert_start+assert_pop+assert_end)
+            code_txt.append(self.gtestgen.generate_expect_equal(lhs,
+                                                                rhs+rhs_post,
+                                                                is_text,
+                                                                self.level_tab_size))
 
-        code_txt.append("}\n")
+        # close testcase
+        code_txt.append(self.gtestgen.generate_test_case_close())
         return code_txt
 
     def generate_translate_unittest(self, method:str, ut_section:str,
@@ -344,28 +344,26 @@ class BaseCppStringClassGenerator(GenerateCppFileHelper):
         @return list of strings - Test code to output
         """
         code_txt = []
-        body_indent = "".rjust(4, ' ')
+        # Build testcase open and testvar
+        code_txt.extend(self.gtestgen.generate_test_case_open(ut_section,
+                                                              method))
+        code_txt.append(self.gtestgen.generate_class_testvar(ut_section,
+                                                             [],
+                                                             "testvar",
+                                                             self.level_tab_size))
+        code_txt.append(self.gtestgen.generate_testvar("testvar."+method,
+                                                       param_data,
+                                                       self.gen_function_ret_type(ret_dict),
+                                                       "output",
+                                                       self.level_tab_size))
 
-        # Translate the return type
-        code_txt.append("TEST("+ut_section+", print"+method+")\n")
-        code_txt.append("{\n")
-        code_txt.append(body_indent+ut_section+" testvar;\n")
+        # Build the test assertion
+        rhs = "output.c_str()"
+        code_txt.append(self.gtestgen.generate_expect_equal('"'+expected+'"',
+                                                            rhs,
+                                                            True,
+                                                            self.level_tab_size))
 
-        # Build the property function call
-        fetch_code = self.gen_function_ret_type(ret_dict)
-        fetch_code += "output = testvar."
-        fetch_code += method
-        fetch_code += "("
-        param_prefix = ""
-        for param_value in param_data:
-            fetch_code += param_prefix
-            fetch_code += param_value
-            param_prefix = ", "
-        fetch_code += ");\n"
-        code_txt.append(body_indent+fetch_code)
-
-        # Build the assertion test
-        assert_txt = "EXPECT_STREQ(\""+expected+"\", output.c_str());\n"
-        code_txt.append(body_indent+assert_txt)
-        code_txt.append("}\n")
+        # close testcase
+        code_txt.append(self.gtestgen.generate_test_case_close())
         return code_txt

@@ -24,7 +24,6 @@ Unittest for programmer base tools utility
 # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #==========================================================================
 
-
 from code_tools_grocsoftware.base.copyright_generator import CopyrightGenerator
 
 def test001_constructor():

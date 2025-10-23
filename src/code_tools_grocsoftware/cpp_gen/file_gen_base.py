@@ -29,10 +29,11 @@ from datetime import datetime
 
 from code_tools_grocsoftware.base.copyright_generator import CopyrightGenerator
 from code_tools_grocsoftware.base.eula import EulaText
+from code_tools_grocsoftware.base.translate_text_parser import TransTxtParser
+from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 from code_tools_grocsoftware.base.comment_gen_tools import CCommentGenerator
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
-from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 #============================================================================
 #============================================================================
@@ -61,7 +62,7 @@ class GenerateCppFileHelper():
         ## C/CPP Doxygen comment generator for generating doxygen comment blocks
         self.doxy_comment_gen = CDoxyCommentGenerator()
         ## C/CPP comment generator for single line and block comments
-        self.header_comment_gen = CCommentGenerator(80)
+        self.comment_gen = CCommentGenerator(80)
 
         ## Translation dictionary from generic data types to CPP specific data types
         self.type_xlation_dict = {'string':"std::string",
@@ -163,7 +164,6 @@ class GenerateCppFileHelper():
             type_name = ParamRetDict.get_return_type(return_dict)
             type_mod = ParamRetDict.get_return_type_mod(return_dict)
             return_text = self.declare_type(type_name, type_mod)
-            return_text += " "
         else:
             return_text = ""
         return return_text
@@ -236,6 +236,8 @@ class GenerateCppFileHelper():
 
         # Construct main function declaration
         func_line += self.gen_function_ret_type(ret_dict)
+        if ret_dict is not None:
+            func_line += " "
         func_line += name
 
         # Add the function parameters
@@ -309,6 +311,8 @@ class GenerateCppFileHelper():
 
         # Create function definition line
         func_line += self.gen_function_ret_type(ret_dict)
+        if ret_dict is not None:
+            func_line += " "
         func_line += name
         func_line += self.gen_function_params(param_dict_list)
 
@@ -326,7 +330,8 @@ class GenerateCppFileHelper():
         @param name (string) - Function name
         @return string - Function close with comment
         """
-        return "} // end of "+name+"()\n"
+        comment = self.comment_gen.generate_single_line_comment("end of "+name+"()")
+        return "} "+comment+"\n"
 
     def generate_generic_file_header(self, eula:EulaText, owner:str=None,
                                      start_year:int=None, autotoolname:str=None)->list:
@@ -361,15 +366,15 @@ class GenerateCppFileHelper():
             copyright_eula_text.append("") # white space for readability
 
         # Generate comment header
-        for line in self.header_comment_gen.build_comment_block_header():
+        for line in self.comment_gen.build_comment_block_header():
             comment_text.append(line+"\n")
 
         # Wrap and output comment_text lines
         for line in copyright_eula_text:
-            comment_text.append(self.header_comment_gen.wrap_comment_line(line)+"\n")
+            comment_text.append(self.comment_gen.wrap_comment_line(line)+"\n")
 
         # Generate comment footer
-        for line in self.header_comment_gen.build_comment_block_footer():
+        for line in self.comment_gen.build_comment_block_footer():
             comment_text.append(line+"\n")
         return comment_text
 
@@ -391,7 +396,7 @@ class GenerateCppFileHelper():
         @param include_names {list of strings} Name(s) of the include file to add
         @return list of strings - Include code block to output
         """
-        include_block = ["// Includes\n"]
+        include_block = [self.comment_gen.generate_single_line_comment("Includes")+"\n"]
         for include_name in include_names:
             include_block.append(self.gen_include(include_name))
         return include_block
@@ -410,7 +415,8 @@ class GenerateCppFileHelper():
         @param namespace_name {string} Name of the namespace
         @return list of strings - Code to output
         """
-        return ["}; // end of namespace "+namespace_name+"\n"]
+        comment = self.comment_gen.generate_single_line_comment("end of namespace "+namespace_name)
+        return ["}; "+comment+"\n"]
 
     def gen_using_namespace(self, namespace_name:str)->list:
         """!
@@ -467,7 +473,8 @@ class GenerateCppFileHelper():
 
         @return list of strings - Code to output
         """
-        return ["".rjust(indent, ' ')+"}; // end of "+class_name+" class\n"]
+        comment = self.comment_gen.generate_single_line_comment("end of "+class_name+" class")
+        return ["".rjust(indent, ' ')+"}; "+comment+"\n"]
 
     def gen_class_default_constructor_destructor(self, class_name:str, indent:int = 8,
                                                  virtual_destructor:bool = False,
@@ -654,6 +661,34 @@ class GenerateCppFileHelper():
         # Return the final data
         return var_decl+"\n"
 
+    def declare_retvar_statment(self, ret_dict:dict, varname:str,
+                                doxy_comment_indent:int = -1)->str:
+        """!
+        @brief Declare a class/interface variable
+        @param ret_dict {dict} ParamRetDict return dictionary describing the
+                               return variable
+        @param varname {string} Name of the return variable
+        @param doxy_comment_indent {int} Column to begin the doxygen comment
+        @return string Variable declatation code
+        """
+        # Declare the variable
+        type_name = ParamRetDict.get_return_type(ret_dict)
+        type_mod = ParamRetDict.get_return_type_mod(ret_dict)
+        var_type_decl = self.declare_type(type_name, type_mod)
+        var_decl = var_type_decl+" "+varname+";"
+
+        # Test for doxycomment skip
+        if doxy_comment_indent != -1:
+            if doxy_comment_indent > len(var_decl):
+                var_decl = var_decl.ljust(doxy_comment_indent, ' ')
+            else:
+                var_decl+= " "
+            vardesc = ParamRetDict.get_param_desc(ret_dict)
+            var_decl += self.doxy_comment_gen.gen_doxy_var_doc_str(vardesc)
+
+        # Return the final data
+        return var_decl+"\n"
+
     def gen_add_list_statment(self, list_name:str, value_name:str, is_text:bool=False)->str:
         """!
         @brief Generate a list add code statement
@@ -700,16 +735,57 @@ class GenerateCppFileHelper():
 
         return usingstr
 
-    def gen_unittest_main(self)->list:
+    def _assemble_stream(self, stream_data:list)->str:
         """!
-        @brief Generate the unittest main function
-        @return list - List of code strings
+        @brief Assemble the stream data into a single string
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
         """
-        bodyindent = "".rjust(self.level_tab_size, " ")
-        code_main = ["// Execute the tests\n"]
-        code_main.append("int main(int argc, char **argv)\n")
-        code_main.append("{\n")
-        code_main.append(bodyindent+"::testing::InitGoogleTest(&argc, argv);\n")
-        code_main.append(bodyindent+"return RUN_ALL_TESTS();\n")
-        code_main.append("}\n")
-        return code_main
+        return_text = ""
+        string_open = False
+
+        for desc_type, desc_data in stream_data:
+            if TransTxtParser.parsed_type_text == desc_type:
+                if not string_open:
+                    return_text += " << \""
+                    string_open = True
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_param == desc_type:
+                if string_open:
+                    return_text += "\" << "
+                    string_open = False
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_special == desc_type:
+                if not string_open:
+                    string_open = True
+                    return_text += " << \""
+
+                if desc_data == '"':
+                    return_text += "\\\""
+                elif desc_data == "'":
+                    return_text += "'"
+                elif desc_data == '\\':
+                    return_text += "\\"
+                else:
+                    return_text += desc_data
+            else:
+                raise TypeError("Unknown string description tuple type: "+desc_type)
+
+        # Close the open string if present
+        if string_open:
+            return_text += "\""
+            string_open = False
+        return return_text
+
+    def gen_stream_code(self, stream_data:list)->str:
+        """!
+        @brief Generate the string output code
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
+        """
+        stream_name = "parserstr"
+        stream_str = self.type_xlation_dict['strstream']+" "+stream_name+"; "
+        stream_str += stream_name
+        stream_str += self._assemble_stream(stream_data)
+        stream_str += "; return "+stream_name+".str();"
+        return stream_str

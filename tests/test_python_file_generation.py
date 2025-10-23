@@ -46,7 +46,7 @@ class Test01CppFilehelper:
 
         assert helper.copyright_generator is not None
         assert helper.doxy_comment_gen is not None
-        assert helper.header_comment_gen is not None
+        assert helper.comment_gen is not None
         assert helper.level_tab_size == 4
 
         assert len(list(helper.type_xlation_dict.keys())) == 7
@@ -661,7 +661,7 @@ class Test01CppFilehelper:
 
         include_text = helper.gen_import_block(include_list)
         assert len(include_text) == len(include_list) + 1
-        assert include_text[0] == "// Imports\n"
+        assert include_text[0] == "# Imports\n"
         assert include_text[1] == "import re\n"
         assert include_text[2] == "from datetime import datetime\n"
         assert include_text[3] == "from import_module_name import MyImportClass\n"
@@ -768,14 +768,13 @@ class Test01CppFilehelper:
         helper = GeneratePythonFileHelper()
 
         test_text = helper.gen_class_default_constructor("MyTestClassName")
-        assert len(test_text) == 7
+        assert len(test_text) == 6
         assert test_text[0] == "    def __init__():\n"
         assert test_text[1] == '        """!\n'
         assert test_text[2] == "          @brief Construct a new MyTestClassName object\n"
-        assert test_text[3] == '          \n'
-        assert test_text[4] == '        """\n'
-        assert test_text[5] == '        ## @todo Implement code\n'
-        assert test_text[6] == '\n'
+        assert test_text[3] == '        """\n'
+        assert test_text[4] == '        ## @todo Implement code\n'
+        assert test_text[5] == '\n'
 
     def test39_gen_class_default_con_destrutor_no_doxy(self):
         """!

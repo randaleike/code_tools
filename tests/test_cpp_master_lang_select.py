@@ -196,7 +196,7 @@ class TestClass01MasterLangSelect:
         text_list = test_obj.gen_unit_test("get_iso_code", os_lang_selectors)
 
         # Test extern definitions
-        assert len(text_list) == 31
+        assert len(text_list) == 30
         index = 0
         for os_selector in os_lang_selectors:
             expected_list = os_selector.get_unittest_extern_include()
@@ -214,8 +214,7 @@ class TestClass01MasterLangSelect:
         assert text_list[index+1] == doxy_body[0]
         assert text_list[index+2] == doxy_body[1]
         assert text_list[index+3] == doxy_body[2]
-        assert text_list[index+4] == doxy_body[3]
-        index += 5
+        index += 4
 
         assert text_list[index] == "TEST(SelectFunction, TestLocalSelectMethod)\n"
         assert text_list[index+1] == "{\n"

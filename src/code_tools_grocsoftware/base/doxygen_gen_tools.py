@@ -249,21 +249,21 @@ class DoxyCommentGenerator():
 
         # Add the brief text
         block_str_list.extend(self._gen_brief_desc(brief_desc, prefix))
-        block_str_list.append(prefix+"\n") # add empty line for readability
 
         # Add the long description
         if long_desc is not None:
-            block_str_list.extend(self._gen_long_desc(prefix, long_desc))
             block_str_list.append(prefix+"\n") # add empty line for readability
+            block_str_list.extend(self._gen_long_desc(prefix, long_desc))
 
         # Add Param data
         if len(param_dict_list) > 0:
+            block_str_list.append(prefix+"\n") # add empty line for readability
             for param_dict in param_dict_list:
                 block_str_list.extend(self._gen_comment_param_text(param_dict, prefix))
-            block_str_list.append(prefix+"\n") # add empty line for readability
 
         # Add return data
         if ret_dict is not None:
+            block_str_list.append(prefix+"\n") # add empty line for readability
             block_str_list.extend(self._gen_comment_return_text(ret_dict, prefix))
 
         # Complete the block

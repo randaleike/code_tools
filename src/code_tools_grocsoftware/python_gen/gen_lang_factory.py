@@ -33,6 +33,7 @@ from code_tools_grocsoftware.base.doxygen_gen_tools import PyDoxyCommentGenerato
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 from code_tools_grocsoftware.python_gen.gen_name import GenerateName
+from code_tools_grocsoftware.python_gen.pytest_helper import PyTestHelper
 from code_tools_grocsoftware.python_gen.file_gen_base import GeneratePythonFileHelper
 
 class LangSelectFunctionGenerator(GeneratePythonFileHelper):
@@ -74,6 +75,9 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
 
         ## Json language data list object
         self.lang_json_data = lang_data
+
+        ## Unit test helper class
+        self.unit_test_gen = PyTestHelper()
 
         ## Python Doxygen comment generator
         self.doxy_comment_gen = PyDoxyCommentGenerator()
@@ -130,12 +134,14 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         body_indent = "".rjust(self.level_tab_size, " ")
         param_name = ParamRetDict.get_param_name(self.param_dict_list[0])
         local_varname = "lang"
-        function_body.append(body_indent+"# Break the string into its components\n")
+        comment = self.comment_gen.generate_single_line_comment("Break the string into its components")
+        function_body.append(body_indent+comment+"\n")
         function_body.append(body_indent+local_varname+" = "+param_name+"[0][:2]\n\n")
 
         # Generate if/else if chain for each language in the dictionary
         if_indent = body_indent+"".rjust(self.level_tab_size, " ")
-        function_body.append(body_indent+"# Determine the language\n")
+        comment = self.comment_gen.generate_single_line_comment("Determine the language")
+        function_body.append(body_indent+comment+"\n")
 
         first_check = True
         for lang_name in self.lang_json_data.get_language_list():
@@ -158,7 +164,9 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         # Add the final else (unknown language) case
         default_lang, _ = self.lang_json_data.get_default_data()
         function_body.append(body_indent+"else:\n")
-        function_body.append(if_indent+"# unknown language code, use default language\n")
+        comment = self.comment_gen.generate_single_line_comment("unknown language code, " \
+                                                                "use default language")
+        function_body.append(if_indent+comment+"\n")
         function_body.append(if_indent+self._gen_make_return_statement(default_lang))
 
         # Complete the function
@@ -175,8 +183,10 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         local_var_name = "langid"
 
         function_body = []
-        function_body.append(indent_text+"# Get the local code\n")
-        function_body.append(indent_text+local_var_name+" = locale.getdefaultlocale()\n\n")
+        comment = self.comment_gen.generate_single_line_comment("Get the local code")
+
+        function_body.append(indent_text+comment+"\n")
+        function_body.append(indent_text+local_var_name+" = locale.getdefaultlocale()\n")
 
         do_call = indent_text
         do_call += "return "
@@ -187,19 +197,6 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         function_body.append(do_call)
 
         return function_body
-
-    def _gen_unittest_def(self, test_name:str, desc:str)->list:
-        """
-        @brief Generage the test function definition
-
-        @param test_name (str) Test function name
-        @param desc (str) Test description
-        """
-        return self.declare_function_with_decorations(test_name,
-                                                      desc,
-                                                      [],
-                                                      indent=0,
-                                                      inlinecode=[])
 
     def _gen_unittest_test(self, test_name:str, locale_langid:str,
                            expected_iso:str, get_iso_method:str,
@@ -213,20 +210,33 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         @param get_iso_method {string} Name of the ParserStringListInterface return ISO code method
         @param expected_intf_type {string} Name of the interface class
 
-        @return list of strings - Output C code
+        @return list of strings - Generate python code
         """
         body_indent = "".rjust(self.level_tab_size, " ")
-        breif_desc = "Test "+self.select_function_name+" "+locale_langid+" selection case"
 
         test_var = "test_var"
+        test_params = ["'"+locale_langid+"'"]
         test_var_test = test_var+"."+get_iso_method+"()"
-        declstr = test_var+" = "+self.select_function_name+"(\""+locale_langid+"\")\n"
 
-        test_body = self._gen_unittest_def(test_name, breif_desc)
-        test_body.append(body_indent+"# Generate the test language string object\n")
-        test_body.append(body_indent+declstr)
-        test_body.append(body_indent+"assert isinstance("+test_var+", "+expected_intf_type+")\n")
-        test_body.append(body_indent+"assert \""+expected_iso+"\" == "+test_var_test+"\n")
+        test_body = self.unit_test_gen.generate_test_case_open(test_name,
+                                                               "select")
+
+        comment = self.comment_gen.generate_single_line_comment("Generate " \
+                                                                       "the test " \
+                                                                       "language string " \
+                                                                       "object")
+        test_body.append(body_indent+comment+"\n")
+        test_body.append(self.unit_test_gen.generate_testvar(self.select_function_name,
+                                                             test_params,
+                                                             test_var,
+                                                             self.level_tab_size))
+        test_body.append("    \n") # whitespace for readability
+        test_body.append(self.unit_test_gen.generate_expect_instance(test_var,
+                                                                     expected_intf_type,
+                                                                     self.level_tab_size))
+        test_body.append(self.unit_test_gen.generate_expect_equal("\""+expected_iso+"\"",
+                                                                  test_var_test,
+                                                                  self.level_tab_size))
         return test_body
 
     def gen_import_definition(self, importpath:str)->str:
@@ -242,6 +252,14 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
         extern_def += "\n"
         return extern_def
 
+    def gen_import_entry(self, base_import_path:str="")->tuple:
+        """!
+        @brief Return the external function definition
+        @param base_import_path {string} Base import path
+        @return tuple - External function definition data
+        """
+        return (self.select_function_name, base_import_path+"."+self.name_gen.gen_base_file_name())
+
     def gen_unit_test(self, get_iso_method:str, importpath:str)->list:
         """!
         @brief Generate all unit tests for the selection function
@@ -254,12 +272,14 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
 
         # Generate class imports
         for lang_name in self.lang_json_data.get_language_list():
-            langpath, classname = self.name_gen.gen_import_name(importpath, lang_name)
-            unittest_block.append("from "+langpath+" import "+classname+"\n")
+            langpath, classname = self.name_gen.gen_import_name(importpath,
+                                                                lang_name)
+            unittest_block.append(self.gen_import(classname, langpath))
 
         # Generate the import for the function to test
-        basepath, _ = self.name_gen.gen_import_name(importpath)
-        unittest_block.append(self.gen_import_definition(basepath))
+        selectpath, _ = self.name_gen.gen_import_name(importpath)
+        unittest_block.append(self.gen_import(self.select_function_name,
+                                              selectpath))
         unittest_block.append("\n") # white space for readability
 
         # Generate the tests
@@ -270,7 +290,7 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
             for region in region_list:
                 # Generate test for each region of known language
                 locale_langid = lang_code+"_"+region+".UTF-8"
-                test_name = "test_"+lang_name.lower()+"_"+region+"_selection"
+                test_name = lang_code.lower()+"_"+region.lower()
                 test_body = self._gen_unittest_test(test_name,
                                                     locale_langid,
                                                     iso_code,
@@ -280,7 +300,7 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
                 unittest_block.append("\n") # whitespace for readability
 
             # Generate test for unknown region of known language
-            unkn_region_tst_name = "test_"+lang_name.lower()+"_unknown_region_selection"
+            unkn_region_tst_name = lang_name.lower()+"_unknown_region"
             unkn_region_env = lang_code+"_XX.UTF-8"
             unkn_region_body = self._gen_unittest_test(unkn_region_tst_name,
                                                        unkn_region_env,
@@ -292,7 +312,7 @@ class LangSelectFunctionGenerator(GeneratePythonFileHelper):
 
         # Generate test for unknown region of unknown language and expect default
         default_lang, default_iso_code = self.lang_json_data.get_default_data()
-        unknown_lang_body = self._gen_unittest_test("test_unknown_language_selection",
+        unknown_lang_body = self._gen_unittest_test("unknown_language",
                                                 "xx_XX.UTF-8",
                                                 default_iso_code,
                                                 get_iso_method,

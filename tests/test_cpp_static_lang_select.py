@@ -181,11 +181,11 @@ class TestClass01StaticLangSelect:
             assert capture_list[list_index+1] == "    "+retstr
             list_index += 2
 
-        assert capture_list[list_index] == "  #else //undefined language compile switch, " \
+        assert capture_list[list_index] == "  #else // undefined language compile switch, " \
                                            "use default\n"
         assert capture_list[list_index+1] == "    #error one of the language compile switches " \
                                              "must be defined\n"
-        assert capture_list[list_index+2] == "  #endif //end of language #if/#elifcompile " \
+        assert capture_list[list_index+2] == "  #endif // end of language #if/#elifcompile " \
                                              "switch chain\n"
         assert capture_list[list_index+3] == "} // end of "+test_obj.select_function_name+"()\n"
         assert capture_list[list_index+4] == "#endif // "+test_obj.def_static_string+"\n"
@@ -216,7 +216,7 @@ class TestClass01StaticLangSelect:
         text_list = test_obj.gen_unit_test("get_iso_code")
 
         # Test starting block
-        assert len(text_list) == 26
+        assert len(text_list) == 25
         assert text_list[0] == "#if "+test_obj.def_static_string+"\n"
         assert text_list[1] == test_obj.gen_extern_definition()
         assert text_list[2] == "\n"
@@ -228,10 +228,9 @@ class TestClass01StaticLangSelect:
         assert text_list[3] == doxy_body[0]
         assert text_list[4] == doxy_body[1]
         assert text_list[5] == doxy_body[2]
-        assert text_list[6] == doxy_body[3]
 
         # Match each test function
-        text_index = 7
+        text_index = 6
         for lang_name in lang_list.get_language_list():
             iso_code = lang_list.get_iso_code_data(lang_name)
             switch = lang_list.get_compile_switch_data(lang_name)
@@ -249,7 +248,7 @@ class TestClass01StaticLangSelect:
 
             # Complete the function
             expected_body.append("}\n")
-            expected_body.append("#endif //end of #if defined("+switch+")\n")
+            expected_body.append("#endif // end of test for #if defined("+switch+")\n")
             expected_body.append("\n") # whitespace for readability
 
             assert text_list[text_index+0] == expected_body[0]
@@ -265,7 +264,7 @@ class TestClass01StaticLangSelect:
 
         # Match end
         assert text_list[text_index] == "#endif // "+test_obj.def_static_string+"\n"
-        assert text_index == 25
+        assert text_index == 24
 
     def test012_gen_unit_test_function_call(self):
         """!
