@@ -186,11 +186,9 @@ class PyTestHelper:
         body_indent = "".rjust(indent, ' ')
         return body_indent+f'assert isinstance({val}, {instance_type})\n'
 
-    def gen_unittest_main(self, level_tab_size:int=4)->list:
+    def gen_unittest_main(self)->list:
         """!
         @brief Generate the unittest main function
-        @param level_tab_size Indentation level
         @return list - List of code strings
         """
-        _ = "".rjust(level_tab_size, " ")
         return []

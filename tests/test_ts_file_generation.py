@@ -28,7 +28,7 @@ Unittest for programmer base tools utility
 from datetime import datetime
 
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
-from code_tools_grocsoftware.typescript_gen.file_gen_base import GenerateTypeScriptFileHelper
+from code_tools_grocsoftware.typescript_gen.file_gen_base import GenerateTypescriptFileHelper
 
 from tests.mock_eula import MockEulaText
 
@@ -37,13 +37,13 @@ from tests.mock_eula import MockEulaText
 
 class Test01CppFilehelper:
     """!
-    @brief Unit test for the GenerateTypeScriptFileHelper class
+    @brief Unit test for the GenerateTypescriptFileHelper class
     """
     def test01_constructor(self):
         """!
         @brief Test the constructor
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         assert helper.copyright_generator is not None
         assert helper.doxy_comment_gen is not None
@@ -62,7 +62,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, no modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string') == "string"
@@ -79,7 +79,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, pointer modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string', ParamRetDict.type_mod_ptr) == "string"
@@ -93,7 +93,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, pointer modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string', ParamRetDict.type_mod_ref) == "string"
@@ -107,7 +107,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, list modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string', ParamRetDict.type_mod_list) == "string[]"
@@ -121,7 +121,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, list and pointer modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         typemod = ParamRetDict.type_mod_list | ParamRetDict.type_mod_ptr
@@ -136,7 +136,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, list and reference modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         typemod = ParamRetDict.type_mod_list | ParamRetDict.type_mod_ref
@@ -151,7 +151,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, array modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string', 5 << ParamRetDict.type_mod_array_shift) == "string[]"
@@ -165,7 +165,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, array and pointer modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         typemod = (8 << ParamRetDict.type_mod_array_shift) | ParamRetDict.type_mod_ptr
@@ -180,7 +180,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, array and reference modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         typemod = (8 << ParamRetDict.type_mod_array_shift) | ParamRetDict.type_mod_ref
@@ -194,7 +194,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_type method, all with undef modification
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         # Test the xlate path
         assert helper.declare_type('string', ParamRetDict.type_mod_undef) == "string|undefined"
@@ -237,7 +237,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the xlate_params method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         params = []
         params.append(ParamRetDict.build_param_dict_with_mod("foo",
                                                              "integer",
@@ -273,7 +273,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the xlate_params method, empty list input
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_param_list = []
         xlate_list = helper.xlate_params(gen_param_list)
         assert len(xlate_list) == 0
@@ -282,7 +282,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the xlate_return_dict method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "myint", 0)
 
         xlated_ret = helper.xlate_return_dict(gen_ret_dict)
@@ -294,7 +294,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the xlate_return_dict method, with no input
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         xlated_ret = helper.xlate_return_dict(None)
         assert xlated_ret is None
 
@@ -302,7 +302,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_function_ret_type method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "myint", 0)
         return_text = helper.gen_function_ret_type(gen_ret_dict)
@@ -318,7 +318,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_function_ret_type method, with none input
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         return_text = helper.gen_function_ret_type(None)
         assert return_text == ""
@@ -327,7 +327,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_function_params method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_param_list = []
         gen_param_list.append(ParamRetDict.build_param_dict_with_mod("foo", "integer", "myint", 0))
         gen_param_list.append(ParamRetDict.build_param_dict_with_mod("moo",
@@ -346,7 +346,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_function_params method, empty list
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_param_list = []
         return_text = helper.gen_function_params(gen_param_list)
         assert return_text == "()"
@@ -355,7 +355,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, no decorations
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -383,7 +383,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, prefix decoration
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -415,7 +415,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, postfix decoration
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -449,7 +449,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, prefix, postfix decoration
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -485,7 +485,7 @@ class Test01CppFilehelper:
         @brief Test the declare_function_with_decorations method,
                prefix, postfix decoration, no comment
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -512,7 +512,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, no comment inline code
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return int", 0)
 
         gen_param_list = []
@@ -540,7 +540,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_function_with_decorations method, no comment inline code
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         gen_ret_dict = ParamRetDict.build_return_dict_with_mod("integer",
                                                                "return list",
                                                                ParamRetDict.type_mod_list)
@@ -580,7 +580,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the end_function method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         function_text = helper.end_function("my_test")
         assert function_text == '} // end of function my_test\n'
 
@@ -588,7 +588,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the generate_generic_file_header method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         current_year = datetime.now().year
         header_text = helper.generate_generic_file_header(MockEulaText(), "Me",
                                                           current_year, "unittest")
@@ -648,7 +648,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_import method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         include_text = helper.gen_import("testclass", "testmodule")
         assert include_text == "import {testclass} from testmodule;\n"
@@ -660,7 +660,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_import_block method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         include_list = [("class1", "module1"),
                         ("class2", "module2"),
                         ("class3", "module3"),
@@ -677,7 +677,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_namespace_open method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_namespace_open("wonder")
         assert len(test_text) == 1
@@ -691,7 +691,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_namespace_close method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_namespace_close("wonder")
         assert len(test_text) == 1
@@ -705,7 +705,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_open method, no decorations
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_open("MyTestClassName", "My class description")
         assert len(test_text) == 5
@@ -719,7 +719,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_open method, with inheritence
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_open("MyTestClassName", "My class description", "MyBaseClass")
         assert len(test_text) == 5
@@ -733,7 +733,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_open method, with inheritence
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_open("MyTestClassName",
                                           "My class description",
@@ -751,7 +751,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_close method, with inheritence
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_close("MyTestClassName")
         assert len(test_text) == 1
@@ -765,7 +765,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_default_constructor method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_default_constructor("MyTestClassName")
         assert len(test_text) == 6
@@ -780,7 +780,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_class_default_constructor method, with no doxygen comments
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         test_text = helper.gen_class_default_constructor("MyTestClassName",
                                                          no_doxy_comment_constructor=True)
@@ -794,7 +794,7 @@ class Test01CppFilehelper:
         @brief Test the gen_class_default_constructor method, with doxygen
                comments, and parameter list
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         params = [ParamRetDict.build_param_dict_with_mod("one", "string", "Parameter one", 0),
                   ParamRetDict.build_param_dict_with_mod("two", "integer", "Parameter two", 0)]
         test_text = helper.gen_class_default_constructor("MyTestClassName", param_list=params)
@@ -814,7 +814,7 @@ class Test01CppFilehelper:
         @brief Test the gen_class_default_constructor method,
                with no doxygen comments, and parameter list
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         params = [ParamRetDict.build_param_dict_with_mod("one", "string", "Parameter one", 0),
                   ParamRetDict.build_param_dict_with_mod("two", "integer", "Parameter two", 0)]
         test_text = helper.gen_class_default_constructor("MyTestClassName",
@@ -830,9 +830,9 @@ class Test01CppFilehelper:
         @brief Test the gen_class_default_constructor method, with virtual destructor,
                no doxycomment, no copy
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         params = [ParamRetDict.build_param_dict_with_mod("one", "string", "Parameter one", 0),
                   ParamRetDict.build_param_dict_with_mod("two", "integer", "Parameter two", 0)]
         inline_code = ["this.one = one;", "this.two = two;"]
@@ -853,7 +853,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_structure method, No decorations, empty list
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         var_list = []
         test_text = helper.declare_structure("MyTestStructName", var_list, 0, "Test structure")
@@ -868,7 +868,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_structure method, No decorations
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         member1 = ParamRetDict.build_param_dict_with_mod("foo", "integer", "Test integer", 0)
         member2 = ParamRetDict.build_param_dict_with_mod("moo", "unsigned", "Test unsigned", 0)
@@ -889,7 +889,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_structure method, No decorations
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
 
         member1 = ParamRetDict.build_param_dict_with_mod("foo", "integer", "Test integer", 0)
         member2 = ParamRetDict.build_param_dict_with_mod("moo", "unsigned", "Test unsigned", 0)
@@ -915,7 +915,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the declare_var_statment method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         member1 = ParamRetDict.build_param_dict_with_mod("foo", "integer", "Test integer", 0)
         member2 = ParamRetDict.build_param_dict_with_mod("moo", "unsigned", "Test unsigned", 0)
         member3 = ParamRetDict.build_param_dict_with_mod("goo", "string", "Test string", 0)
@@ -933,7 +933,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_add_list_statment method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         test_text = helper.gen_add_list_statment("testList", "number", False)
         assert test_text == "testList.push(number);"
         test_text = helper.gen_add_list_statment("testList", "5", False)
@@ -948,7 +948,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the gen_return_statment method
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         test_text = helper.gen_return_statment("number", False)
         assert test_text == "return number;"
         test_text = helper.gen_return_statment("5", False)
@@ -963,7 +963,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, no decarations
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         param_list = [ParamRetDict.build_param_dict_with_mod("foo", "unsigned", "Foo input", 0)]
         test_text = helper.define_function_with_decorations("MyDefineFunc",
@@ -986,7 +986,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, with prefix
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         param_list = [ParamRetDict.build_param_dict_with_mod("foo", "unsigned", "Foo input", 0)]
         test_text = helper.define_function_with_decorations("MyDefineFunc",
@@ -1010,7 +1010,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, with postfix
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         param_list = [ParamRetDict.build_param_dict_with_mod("foo", "unsigned", "Foo input", 0)]
         test_text = helper.define_function_with_decorations("MyDefineFunc",
@@ -1031,7 +1031,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, with prefix and postfix
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         param_list = [ParamRetDict.build_param_dict_with_mod("foo", "unsigned", "Foo input", 0)]
         test_text = helper.define_function_with_decorations("MyDefineFunc",
@@ -1053,7 +1053,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, with no comment
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         param_list = [ParamRetDict.build_param_dict_with_mod("foo", "unsigned", "Foo input", 0)]
         test_text = helper.define_function_with_decorations("MyDefineFunc",
@@ -1069,7 +1069,7 @@ class Test01CppFilehelper:
         """!
         @brief Test the define_function_with_decorations method, with empty param list
         """
-        helper = GenerateTypeScriptFileHelper()
+        helper = GenerateTypescriptFileHelper()
         ret_dict = ParamRetDict.build_return_dict_with_mod("integer", "return value", 0)
         test_text = helper.define_function_with_decorations("MyDefineFunc",
                                                             "Brief description",

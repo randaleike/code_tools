@@ -70,7 +70,8 @@ class GenerateCppFileHelper():
                                   'size':"size_t",
                                   'integer':"int",
                                   'unsigned':"unsigned",
-                                  'char':"char"}
+                                  'char':"char",
+                                  'strstream':"std::stringstream"}
 
     def update_xlate_name(self, std_name:str, new_name:str):
         """!
@@ -81,7 +82,36 @@ class GenerateCppFileHelper():
         for key, xlate_name in self.type_xlation_dict.items():
             if xlate_name == std_name:
                 self.type_xlation_dict[key] = new_name
+                break
 
+    def add_xlate_name(self, new_key:str, new_name:str):
+        """!
+        @brief Update the translation matrix with a new type name
+        @param std_name {string} Old translation name
+        @param new_name {string} New name
+        """
+        self.type_xlation_dict[new_key] = new_name
+
+    def get_string_type(self)->str:
+        """!
+        @brief Return the string type
+        @return string - CPP string typ-e definition
+        """
+        return self.type_xlation_dict['string']
+
+    def get_char_type(self)->str:
+        """!
+        @brief Return the character type
+        @return string - CPP character type definition
+        """
+        return self.type_xlation_dict['char']
+
+    def get_str_stream_type(self)->str:
+        """!
+        @brief Return the string stream type
+        @return string - CPP string stream type definition
+        """
+        return self.type_xlation_dict['strstream']
 
     def declare_type(self, base_type:str, type_mod:int=0)->str:
         """!
@@ -719,6 +749,17 @@ class GenerateCppFileHelper():
         else:
             retstr = "return "+ret_value+";"
         return retstr
+
+    def gen_make_shared_ptr_return_statement(self, class_name:str)->str:
+        """!
+        @brief Generate a language select return statement
+        @param class_name {string} Class name of the shared pointer to create
+        @return string cpp code
+        """
+        ret_line = "return std::make_shared<"
+        ret_line += class_name
+        ret_line += ">();\n"
+        return ret_line
 
     def gen_using_statement(self, local_name:str, std_name:str, desc:str = None)->str:
         """!

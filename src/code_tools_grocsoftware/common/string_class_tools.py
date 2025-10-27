@@ -30,30 +30,35 @@ from code_tools_grocsoftware.base.eula import EulaText
 
 from code_tools_grocsoftware.cpp_gen.file_gen_base import GenerateCppFileHelper
 from code_tools_grocsoftware.cpp_gen.gtest_helper import GTestHelper
-from code_tools_grocsoftware.cpp_gen.gen_name import GenerateCppName
 from code_tools_grocsoftware.base.comment_gen_tools import CCommentGenerator
 from code_tools_grocsoftware.base.doxygen_gen_tools import CDoxyCommentGenerator
 
 from code_tools_grocsoftware.python_gen.file_gen_base import GeneratePythonFileHelper
 from code_tools_grocsoftware.python_gen.pytest_helper import PyTestHelper
-from code_tools_grocsoftware.python_gen.gen_name import GeneratePythonName
 from code_tools_grocsoftware.base.comment_gen_tools import PyCommentGenerator
 from code_tools_grocsoftware.base.doxygen_gen_tools import PyDoxyCommentGenerator
+
+from code_tools_grocsoftware.typescript_gen.file_gen_base import GenerateTypescriptFileHelper
+from code_tools_grocsoftware.typescript_gen.jest_helper import JestHelper
+from code_tools_grocsoftware.base.comment_gen_tools import TsCommentGenerator
+from code_tools_grocsoftware.base.doxygen_gen_tools import TsDoxyCommentGenerator
+
+from code_tools_grocsoftware.common.gen_name import GenerateNames
 
 class BaseStringClassGenerator():
     """!
     Base string class generation class
     """
-    def __init__(self, base_class_name:str = "BaseClass",
+    def __init__(self, prog_lang:str,
+                 base_class_name:str = "BaseClass",
                  dynamic_compile_switch:str = "DYNAMIC_INTERNATIONALIZATION",
-                 version:str = "v0.0.0",
-                 prog_lang:str):
+                 version:str = "v0.0.0"):
         """!
         @brief BaseCppStringClassGenerator constructor
+        @param prog_lang {str} Programming langage
         @param base_class_name {string} Base class name for class definition generation
         @param dynamic_compile_switch {string} Dynamic language selection compile switch
         @param version {string} Version string
-        @param prog_lang {str} Programming langage
         """
 
         ## Base class name for class definition generations
@@ -72,11 +77,6 @@ class BaseStringClassGenerator():
         retdesc = "Shared pointer to "+self.base_class_name+"<lang> based on OS local language"
         self.base_intf_ret_ptr_dict = ParamRetDict.build_return_dict('sharedptr', retdesc)
 
-        # Add the specialty types
-        self.type_xlation_dict['LANGID'] = "LANGID"
-        self.type_xlation_dict['sharedptr'] = self.base_intf_ret_ptr_type
-        self.type_xlation_dict['strstream'] = "std::stringstream"
-
         ## Autogeneration tool name
         self.auto_tool_name = str(self.__class__.__name__)+version
 
@@ -92,44 +92,80 @@ class BaseStringClassGenerator():
         ## Default method/function body indentation
         self.function_indent = 4
 
-        ## GTest helper class
-        self.gtestgen = GTestHelper()
+        ## Name generator class
+        self.name_gen = GenerateNames(base_class_name, prog_lang)
+
+        ## Test helper class
+        self.test_gen = None
+
+        ## Code heler class
+        self.code_gen = None
+
+        ## Code comment generator class
+        self.comment_gen = None
+
+        ## Doxygen comment generator class
+        self.doxy_comment_gen = None
+
+        if prog_lang.lower() == 'cpp':
+
+            self.code_gen = GenerateCppFileHelper()
+            self.comment_gen = CCommentGenerator(80)
+            self.doxy_comment_gen = CDoxyCommentGenerator()
+            self.test_gen = GTestHelper()
+
+            # Add the specialty types
+            self.declare_indent = 8  # Default class method declaration indentation
+            self.code_gen.add_xlate_name('LANGID', "LANGID")
+            self.code_gen.add_xlate_name('sharedptr', "std::shared_ptr<"+self.base_class_name+">")
+
+        elif prog_lang.lower() == 'python':
+            self.declare_indent = 4 # Default class method declaration indentation
+            self.code_gen = GeneratePythonFileHelper()
+            self.comment_gen = PyCommentGenerator(80)
+            self.doxy_comment_gen = PyDoxyCommentGenerator()
+            self.test_gen = PyTestHelper()
+
+        elif prog_lang.lower() == 'typescript':
+            self.declare_indent = 4 # Default class method declaration indentation
+            self.code_gen = GenerateTypescriptFileHelper()
+            self.comment_gen = TsCommentGenerator(80)
+            self.doxy_comment_gen = TsDoxyCommentGenerator()
+            self.test_gen = JestHelper()
 
     def _get_string_type(self)->str:
         """!
         @brief Return the string type
         @return string - CPP string typ-e definition
         """
-        return self.type_xlation_dict['string']
+        return self.code_gen.get_string_type()
 
     def _get_char_type(self)->str:
         """!
         @brief Return the character type
         @return string - CPP character type definition
         """
-        return self.type_xlation_dict['char']
+        return self.code_gen.get_char_type()
 
     def _get_str_stream_type(self)->str:
         """!
         @brief Return the string stream type
         @return string - CPP string stream type definition
         """
-        return self.type_xlation_dict['strstream']
+        return self.code_gen.get_str_stream_type()
 
-    def _gen_make_ptr_return_statement(self, class_mod:str = None)->str:
+    def _gen_make_ptr_return_statement(self, lang_name:str = None)->str:
         """!
         @brief Generate a language select return statement
         @param class_mod {string} Language name of the final parser string object
         @return string cpp code
         """
-        if class_mod is not None:
-            ptr_name = self.base_class_name+class_mod.capitalize()
+        if lang_name is not None:
+            class_name = self.base_class_name+lang_name.capitalize()
         else:
-            ptr_name = self.base_class_name
+            class_name = self.base_class_name
 
-        ret_line = "return std::make_shared<"
-        ret_line += ptr_name
-        ret_line += ">();\n"
+        ret_line = self.code_gen.gen_make_shared_ptr_return_statement(class_name)
         return ret_line
 
     def _generate_file_header(self, eula:EulaText, owner:str='Unknown',
@@ -138,7 +174,7 @@ class BaseStringClassGenerator():
         @brief Generate the boiler plate file header with copyright and eula
         @return list - List of strings for the header
         """
-        return super().generate_generic_file_header(eula, owner, create_date,
+        return self.code_gen.generate_generic_file_header(eula, owner, create_date,
                                                     self.auto_tool_name)
 
     def gen_h_fname(self, lang_name:str = None)->str:

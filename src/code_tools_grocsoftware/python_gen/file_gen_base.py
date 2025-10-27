@@ -569,6 +569,31 @@ class GeneratePythonFileHelper():
             retstr = "return "+ret_value
         return retstr
 
+    def gen_make_shared_ptr_return_statement(self, class_name:str)->str:
+        """!
+        @brief Generate a language select return statement
+        @param class_name {string} Class name of the shared pointer to create
+        @return string cpp code
+        """
+        ret_line = "return "
+        ret_line += class_name
+        return ret_line
+
+    def gen_using_statement(self, local_name:str, std_name:str, desc:str = None)->str:
+        """!
+        @brief Generate a using statement
+        @param local_name {string} Local type name
+        @param std_name {string} Standard C/C++ type name
+        @param desc {string} Doxygen comment
+        @return string - Constructed using statement
+        """
+        if desc is not None:
+            _ = f"using {local_name} = {std_name} {desc}\n"
+        else:
+            _ = f"using {local_name} = {std_name}\n"
+
+        return ""
+
     def _assemble_stream(self, stream_data:list)->str:
         """!
         @brief Assemble the stream data into a single string

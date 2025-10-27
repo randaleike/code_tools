@@ -45,7 +45,7 @@ class GenerateCppName:
         """
         if lang_name is None or lang_name == "":
             return self.base_name
-        return self.base_name+lang_name.lower()
+        return self.base_name+lang_name.capitalize()
 
     def gen_class_name(self, lang_name:str = None)->str:
         """!
@@ -56,6 +56,13 @@ class GenerateCppName:
         if lang_name is None or lang_name == "":
             return self.base_name
         return self.base_name+lang_name.capitalize()
+
+    def gen_mock_class_name(self)->str:
+        """!
+        @brief Generate mock class name
+        @return str - Mock class name
+        """
+        return "Mock"+self.base_name
 
     def _gen_import_name(self, lang_name:str = None, base_dir:str = "")->str:
         """!

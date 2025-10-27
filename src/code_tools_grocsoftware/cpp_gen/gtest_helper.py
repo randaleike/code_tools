@@ -201,13 +201,12 @@ class GTestHelper:
         body_indent = "".rjust(indent, ' ')
         return body_indent+f'EXPECT_THROW({statement}, {exception_type});\n'
 
-    def gen_unittest_main(self, level_tab_size:int=4)->list:
+    def gen_unittest_main(self)->list:
         """!
         @brief Generate the unittest main function
-        @param level_tab_size Indentation level
         @return list - List of code strings
         """
-        bodyindent = "".rjust(level_tab_size, " ")
+        bodyindent = "".rjust(4, " ")
         code_main = []
         code_main.append("int main(int argc, char **argv)\n")
         code_main.append("{\n")

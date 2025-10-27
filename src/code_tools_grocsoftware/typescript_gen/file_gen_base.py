@@ -29,17 +29,18 @@ from datetime import datetime
 
 from code_tools_grocsoftware.base.copyright_generator import CopyrightGenerator
 from code_tools_grocsoftware.base.eula import EulaText
+from code_tools_grocsoftware.base.translate_text_parser import TransTxtParser
+from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 from code_tools_grocsoftware.base.comment_gen_tools import TsCommentGenerator
 from code_tools_grocsoftware.base.doxygen_gen_tools import TsDoxyCommentGenerator
-from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
 #============================================================================
 #============================================================================
 # File generation helper class
 #============================================================================
 #============================================================================
-class GenerateTypeScriptFileHelper():
+class GenerateTypescriptFileHelper():
     """!
     @brief File generation helper class.
 
@@ -564,3 +565,82 @@ class GenerateTypeScriptFileHelper():
         else:
             retstr = "return "+ret_value+";"
         return retstr
+
+    def gen_make_shared_ptr_return_statement(self, class_name:str)->str:
+        """!
+        @brief Generate a language select return statement
+        @param class_name {string} Class name of the shared pointer to create
+        @return string cpp code
+        """
+        ret_line = "return "
+        ret_line += class_name
+        return ret_line
+
+    def gen_using_statement(self, local_name:str, std_name:str, desc:str = None)->str:
+        """!
+        @brief Generate a using statement
+        @param local_name {string} Local type name
+        @param std_name {string} Standard C/C++ type name
+        @param desc {string} Doxygen comment
+        @return string - Constructed using statement
+        """
+        usingstr = "using "+local_name+" = "+std_name+";"
+        if desc is not None:
+            doxycomment = self.doxy_comment_gen.gen_doxy_var_doc_str(desc)
+            usingstr = usingstr.ljust(40)+doxycomment+"\n"
+
+        return usingstr
+
+    def _assemble_stream(self, stream_data:list)->str:
+        """!
+        @brief Assemble the stream data into a single string
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
+        """
+        return_text = ""
+        string_open = False
+
+        for desc_type, desc_data in stream_data:
+            if TransTxtParser.parsed_type_text == desc_type:
+                if not string_open:
+                    return_text += " + \""
+                    string_open = True
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_param == desc_type:
+                if string_open:
+                    return_text += "\" + "
+                    string_open = False
+                return_text += desc_data
+            elif TransTxtParser.parsed_type_special == desc_type:
+                if not string_open:
+                    string_open = True
+                    return_text += " + \""
+
+                if desc_data == '"':
+                    return_text += "\\\""
+                elif desc_data == "'":
+                    return_text += "'"
+                elif desc_data == '\\':
+                    return_text += "\\"
+                else:
+                    return_text += desc_data
+            else:
+                raise TypeError("Unknown string description tuple type: "+desc_type)
+
+        # Close the open string if present
+        if string_open:
+            return_text += "\""
+            string_open = False
+        return return_text
+
+    def gen_stream_code(self, stream_data:list)->str:
+        """!
+        @brief Generate the string output code
+        @param stream_data {tuple list} Stream output tuple list
+        @return string - Inline code
+        """
+        stream_name = "parserstr"
+        stream_str = f"let {stream_name}: {self.type_xlation_dict['string']} = "
+        stream_str += self._assemble_stream(stream_data)
+        stream_str += "; return "+stream_name+";"
+        return stream_str

@@ -26,6 +26,8 @@ Utilities to get the creation and last modification years of a file
 
 __version__ = '0.8.3'
 
-__all__ = ["file_gen_base"]
+__all__ = ["file_gen_base", "gen_name", "jest_helper"]
 
 from . import file_gen_base
+from . import gen_name
+from . import jest_helper
