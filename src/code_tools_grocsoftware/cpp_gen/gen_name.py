@@ -37,7 +37,7 @@ class GenerateCppName:
         """
         self.base_name = base_name
 
-    def gen_base_file_name(self, lang_name:str = None)->str:
+    def _gen_base_file_name(self, lang_name:str = None)->str:
         """!
         @brief Generate file name
         @param lang_name str - Language name
@@ -64,6 +64,17 @@ class GenerateCppName:
         """
         return "Mock"+self.base_name
 
+    def gen_unittest_target_name(self, lang_name:str = None)->str:
+        """!
+        @brief Generate the unittest target class name based on the class and language names
+        @return string - unittest target class name
+        """
+        if lang_name is not None:
+            retstr = self.base_name+lang_name.capitalize()+"Test"
+        else:
+            retstr = self.base_name+"Test"
+        return retstr
+
     def _gen_import_name(self, lang_name:str = None, base_dir:str = "")->str:
         """!
         @brief Generate import name
@@ -74,7 +85,7 @@ class GenerateCppName:
         import_path = base_dir
         if import_path != "":
             import_path += "/"
-        import_path += self.gen_base_file_name(lang_name)
+        import_path += self._gen_base_file_name(lang_name)
         import_path += ".h"
         return import_path
 
@@ -102,7 +113,7 @@ class GenerateCppName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)+".h"
+        return self._gen_base_file_name(lang_name)+".h"
 
     def gen_src_file_name(self, lang_name:str = None)->str:
         """!
@@ -110,7 +121,7 @@ class GenerateCppName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)+".cpp"
+        return self._gen_base_file_name(lang_name)+".cpp"
 
     def gen_test_file_name(self, lang_name:str = None)->str:
         """!
@@ -118,18 +129,18 @@ class GenerateCppName:
         @param lang_name str - Language name
         @return str - Test file name
         """
-        return self.gen_base_file_name(lang_name)+"_test.cpp"
+        return self._gen_base_file_name(lang_name)+"_test.cpp"
 
     def gen_mock_inc_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - mock include file name
         """
-        return "mock_"+self.gen_base_file_name()+".h"
+        return "mock_"+self._gen_base_file_name()+".h"
 
     def gen_mock_src_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - Test file name
         """
-        return "mock_"+self.gen_base_file_name()+".cpp"
+        return "mock_"+self._gen_base_file_name()+".cpp"

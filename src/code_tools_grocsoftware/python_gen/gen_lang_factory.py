@@ -32,7 +32,7 @@ from code_tools_grocsoftware.base.json_language_list import LanguageDescriptionL
 from code_tools_grocsoftware.base.doxygen_gen_tools import PyDoxyCommentGenerator
 from code_tools_grocsoftware.base.param_return_tools import ParamRetDict
 
-from code_tools_grocsoftware.python_gen.gen_name import GenerateName
+from code_tools_grocsoftware.python_gen.gen_name import GeneratePythonName as GenerateName
 from code_tools_grocsoftware.python_gen.pytest_helper import PyTestHelper
 from code_tools_grocsoftware.python_gen.file_gen_base import GeneratePythonFileHelper
 

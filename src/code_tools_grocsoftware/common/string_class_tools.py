@@ -177,39 +177,6 @@ class BaseStringClassGenerator():
         return self.code_gen.generate_generic_file_header(eula, owner, create_date,
                                                     self.auto_tool_name)
 
-    def gen_h_fname(self, lang_name:str = None)->str:
-        """!
-        @brief Generate the include file name based on the class and language names
-        @return string - include file name
-        """
-        if lang_name is not None:
-            retstr = self.base_class_name+lang_name.capitalize()+".h"
-        else:
-            retstr = self.base_class_name+".h"
-        return retstr
-
-    def gen_cpp_fname(self, lang_name:str = None)->str:
-        """!
-        @brief Generate the source file name based on the class and language names
-        @return string - source file name
-        """
-        if lang_name is not None:
-            retstr = self.base_class_name+lang_name.capitalize()+".cpp"
-        else:
-            retstr = self.base_class_name+".cpp"
-        return retstr
-
-    def gen_unittest_fname(self, lang_name:str = None)->str:
-        """!
-        @brief Generate the unittest source file name based on the class and language names
-        @return string - unittest source file name
-        """
-        if lang_name is not None:
-            retstr = self.base_class_name+lang_name.capitalize()+"_test.cpp"
-        else:
-            retstr = self.base_class_name+"_test.cpp"
-        return retstr
-
     def gen_unittest_target_name(self, lang_name:str = None)->str:
         """!
         @brief Generate the unittest target class name based on the class and language names

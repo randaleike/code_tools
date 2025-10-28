@@ -49,14 +49,6 @@ class GenerateNames:
         else:
             raise ValueError("Unsupported programming language: "+prog_lang)
 
-    def gen_base_file_name(self, lang_name:str = None)->str:
-        """!
-        @brief Generate file name
-        @param lang_name str - Language name
-        @return str - File name
-        """
-        return self.name_gen.gen_base_file_name(lang_name)
-
     def gen_class_name(self, lang_name:str = None)->str:
         """!
         @brief Generate class name
@@ -71,6 +63,13 @@ class GenerateNames:
         @return str - Mock class name
         """
         return self.name_gen.gen_mock_class_name()
+
+    def gen_unittest_target_name(self, lang_name:str = None)->str:
+        """!
+        @brief Generate the unittest target class name based on the class and language names
+        @return string - unittest target class name
+        """
+        return self.name_gen.gen_unittest_target_name(lang_name)
 
     def gen_import_list(self, lang_list:list, base_dir:str = "",
                         mock_inc:bool = False)->list:

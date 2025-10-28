@@ -37,7 +37,7 @@ class GenerateTypescriptName:
         """
         self.base_name = base_name
 
-    def gen_base_file_name(self, lang_name:str = None)->str:
+    def _gen_base_file_name(self, lang_name:str = None)->str:
         """!
         @brief Generate file name
         @param lang_name str - Language name
@@ -64,6 +64,17 @@ class GenerateTypescriptName:
         """
         return "Mock"+self.base_name
 
+    def gen_unittest_target_name(self, lang_name:str = None)->str:
+        """!
+        @brief Generate the unittest target class name based on the class and language names
+        @return string - unittest target class name
+        """
+        if lang_name is not None:
+            retstr = self.base_name+lang_name.capitalize()+"Test"
+        else:
+            retstr = self.base_name+"Test"
+        return retstr
+
     def _gen_import_base_path(self, base_dir:str = "./")->str:
         """!
         @brief Generate import base path
@@ -83,7 +94,7 @@ class GenerateTypescriptName:
         @return tuple - Import class name:str, import location:str
         """
         import_path = self._gen_import_base_path(base_dir)
-        return self.gen_base_file_name(lang_name), import_path
+        return self.gen_class_name(lang_name), import_path+self.gen_src_file_name(lang_name)
 
     def gen_import_list(self, lang_list:list, base_dir:str = "./",
                         mock_inc:bool = False)->list:
@@ -109,7 +120,7 @@ class GenerateTypescriptName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)
+        return self._gen_base_file_name(lang_name)
 
     def gen_src_file_name(self, lang_name:str = None)->str:
         """!
@@ -117,7 +128,7 @@ class GenerateTypescriptName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)+".ts"
+        return self._gen_base_file_name(lang_name)+".ts"
 
     def gen_test_file_name(self, lang_name:str = None)->str:
         """!
@@ -125,18 +136,18 @@ class GenerateTypescriptName:
         @param lang_name str - Language name
         @return str - Test file name
         """
-        return self.gen_base_file_name(lang_name)+".test.ts"
+        return self._gen_base_file_name(lang_name)+".test.ts"
 
     def gen_mock_inc_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - mock include file name
         """
-        return self.gen_base_file_name()
+        return self._gen_base_file_name()
 
     def gen_mock_src_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - Test file name
         """
-        return self.gen_base_file_name()+".mock.ts"
+        return self._gen_base_file_name()+".mock.ts"

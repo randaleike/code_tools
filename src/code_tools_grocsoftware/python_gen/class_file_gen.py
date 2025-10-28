@@ -32,7 +32,7 @@ from code_tools_grocsoftware.base.json_language_list import LanguageDescriptionL
 from code_tools_grocsoftware.base.json_string_class_description import StringClassDescription
 from code_tools_grocsoftware.base.translate_text_parser import TransTxtParser
 
-from code_tools_grocsoftware.python_gen.gen_name import GenerateName
+from code_tools_grocsoftware.python_gen.gen_name import GeneratePythonName as GenerateName
 from code_tools_grocsoftware.python_gen.gen_lang_factory import LangSelectFunctionGenerator
 from code_tools_grocsoftware.python_gen.string_class_tools import BasePythonStringClassGenerator
 

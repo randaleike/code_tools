@@ -40,7 +40,7 @@ class GeneratePythonName:
         self.base_name = base_name
         self.base_file_name = re.sub(r'(?<!^)(?=[A-Z])', '_', base_name).lower()
 
-    def gen_base_file_name(self, lang_name:str = None)->str:
+    def _gen_base_file_name(self, lang_name:str = None)->str:
         """!
         @brief Generate file name
         @param lang_name str - Language name
@@ -67,6 +67,17 @@ class GeneratePythonName:
         """
         return "Mock"+self.base_name
 
+    def gen_unittest_target_name(self, lang_name:str = None)->str:
+        """!
+        @brief Generate the unittest target class name based on the class and language names
+        @return string - unittest target class name
+        """
+        if lang_name is not None:
+            retstr = self.base_name+lang_name.capitalize()+"Test"
+        else:
+            retstr = self.base_name+"Test"
+        return retstr
+
     def _gen_import_base_path(self, base_dir:str = "")->str:
         """!
         @brief Generate import base path
@@ -79,17 +90,15 @@ class GeneratePythonName:
             import_path += "."
         return import_path
 
-    def _gen_import_name(self, lang_name:str = None, base_dir:str = "")->tuple:
+    def _gen_import_name(self, base_dir:str = "", lang_name:str = None)->tuple:
         """!
         @brief Generate import name
-        @param lang_name str - Language name
         @param base_dir str - Base directory for import
+        @param lang_name str - Language name
         @return tuple - Import class name:str, import location:str
         """
         import_path = self._gen_import_base_path(base_dir)
-        if import_path and not import_path.endswith("."):
-            import_path += "."
-        import_path += self.gen_base_file_name(lang_name)
+        import_path += self._gen_base_file_name(lang_name)
 
         return self.gen_class_name(lang_name), import_path
 
@@ -108,7 +117,7 @@ class GeneratePythonName:
                                 self._gen_import_base_path(base_dir)))
 
         for lang_name in lang_list:
-            import_list.append(self._gen_import_name(lang_name, base_dir))
+            import_list.append(self._gen_import_name(base_dir, lang_name))
 
         return import_list
 
@@ -118,7 +127,7 @@ class GeneratePythonName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)
+        return self._gen_base_file_name(lang_name)
 
     def gen_src_file_name(self, lang_name:str = None)->str:
         """!
@@ -126,7 +135,7 @@ class GeneratePythonName:
         @param lang_name str - Language name
         @return str - File name
         """
-        return self.gen_base_file_name(lang_name)+".py"
+        return self._gen_base_file_name(lang_name)+".py"
 
     def gen_test_file_name(self, lang_name:str = None)->str:
         """!
@@ -134,18 +143,18 @@ class GeneratePythonName:
         @param lang_name str - Language name
         @return str - Test file name
         """
-        return "test_"+self.gen_base_file_name(lang_name)+".py"
+        return "test_"+self._gen_base_file_name(lang_name)+".py"
 
     def gen_mock_inc_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - mock include file name
         """
-        return self.gen_base_file_name()
+        return self._gen_base_file_name()
 
     def gen_mock_src_file_name(self)->str:
         """!
         @brief Generate test file name
         @return str - Test file name
         """
-        return "mock_"+self.gen_base_file_name()+".py"
+        return "mock_"+self._gen_base_file_name()+".py"
